@@ -288,7 +288,7 @@ CREATE TABLE IF NOT EXISTS vehiculos_importados (
   UNIQUE KEY uq_vehiculo_importado_externo (fuente_id, identificador_externo),
   CONSTRAINT fk_vehiculo_importado_fuente FOREIGN KEY (fuente_id) REFERENCES fuentes_datos(id),
   CONSTRAINT fk_vehiculo_importado_importacion FOREIGN KEY (importacion_id, fuente_id) REFERENCES importaciones_api(id, fuente_id),
-  CONSTRAINT fk_vehiculo_importado_vehiculo FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE SET NULL,
+  CONSTRAINT fk_vehiculo_importado_vehiculo FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id) ON DELETE restrict,
   CONSTRAINT chk_vehiculo_importado_anio CHECK (anio IS NULL OR anio BETWEEN 1886 AND 2100),
   CONSTRAINT chk_vehiculo_importado_aprobado CHECK (estado_revision != 'aprobado' OR vehiculo_id IS NOT NULL),
   INDEX idx_vehiculo_importado_revision (estado_revision, obtenido_en)
