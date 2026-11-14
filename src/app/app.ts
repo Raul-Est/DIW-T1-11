@@ -1,5 +1,5 @@
 
-import { Component, signal, afterNextRender } from '@angular/core';
+import { Component, afterNextRender } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -9,8 +9,6 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('DIW-T1-11');
-
   constructor() {
     afterNextRender(() => {
       // // Localizar la pantalla de carga

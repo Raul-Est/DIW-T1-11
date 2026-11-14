@@ -33,6 +33,13 @@
     isolation: isolate;
   }
 
+  // Iniciales del nombre del club
+  &__initial {
+    color: $color-primary;
+    // para mantener el verde y mejorar la visibilidad por estar en zona oscura
+    -webkit-text-stroke: 0.5px $color-cream;
+  }
+
   // Las imágenes comparten la escala y el encuadre del habitáculo.
   &__visual {
     position: absolute;

@@ -87,12 +87,6 @@ table {
 }
 /* Fin Indicador de foco para navegación por teclado */
 
-/* Inicio Indicador de foco en fondos oscuros */
-.theme-dark :focus-visible {
-  outline-color: $color-cream;
-}
-/* Fin Indicador de foco en fondos oscuros */
-
 /* Inicio estilos globales */
 body {
   background-color: $color-cream;
