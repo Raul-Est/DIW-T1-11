@@ -1,3 +1,7 @@
+// @use al principio del resto de reglas
+@use 'styles/variables' as *;
+@use 'styles/loader';
+
 /* Inicio reset */
 *,
 *::before,
@@ -75,3 +79,23 @@ table {
   }
 }
 /* Fin reset */
+
+/* Inicio Indicador de foco para navegación por teclado */
+:focus-visible {
+  outline: 3px solid $color-leather-light;
+  outline-offset: 3px;
+}
+/* Fin Indicador de foco para navegación por teclado */
+
+/* Inicio Indicador de foco en fondos oscuros */
+.theme-dark :focus-visible {
+  outline-color: $color-cream;
+}
+/* Fin Indicador de foco en fondos oscuros */
+
+/* Inicio estilos globales */
+body {
+  background-color: $color-cream;
+  color: $color-text;
+}
+/* Fin estilos globales */

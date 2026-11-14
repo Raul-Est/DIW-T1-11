@@ -2,12 +2,87 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>DIWT111</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <title>I Rally & Concentración Histórica | Classic Motor 2026</title>
+  <meta name="description" content="Descubre el I Rally y Concentración Histórica Classic Motor 2026. Vehículos clásicos, itinerario, programa, reglamento e inscripciones.">
 </head>
+
+
 <body>
+  <!-- Pantalla de carga inicial -->
+  <div
+    id="app-loader"
+    class="loader"
+    role="status"
+    aria-label="Preparando Classic Motor Club"
+  >
+    <div class="loader__scene">
+
+      <div class="loader__visual">
+        <img
+          class="loader__background"
+          src="/assets/img/loading/cockpit-background.png"
+          alt=""
+          fetchpriority="high"
+        >
+
+        <div class="loader__overlay"></div>
+
+        <div class="loader__wheel">
+          <img
+            class="loader__wheel-image"
+            src="/assets/img/loading/steering-wheel.png"
+            alt=""
+            fetchpriority="high"
+          >
+        </div>
+
+        <img
+          class="loader__hands"
+          src="/assets/img/loading/hands.png"
+          alt=""
+          aria-hidden="true"
+        >
+      </div>
+      <!-- Identidad del evento -->
+      <div class="loader__heading">
+        <span class="loader__edition">
+          I RALLY &amp; CONCENTRACIÓN HISTÓRICA
+        </span>
+
+        <p class="loader__title">
+          CLASSIC MOTOR CLUB
+        </p>
+
+        <p class="loader__subtitle">
+          La historia está a punto de arrancar
+        </p>
+      </div>
+
+      <!-- Indicador de carga -->
+      <div class="loader__progress">
+        <span class="loader__status">
+          PREPARANDO MOTORES
+        </span>
+
+        <div class="loader__track" aria-hidden="true">
+          <div class="loader__bar"></div>
+        </div>
+
+        <div class="loader__values" aria-hidden="true">
+          <span>TRADICIÓN</span>
+          <span>PRECISIÓN</span>
+          <span>ELEGANCIA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Aplicación Angular -->
   <app-root></app-root>
 </body>
+
 </html>

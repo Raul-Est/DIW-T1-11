@@ -1,0 +1,331 @@
+@use 'variables' as *;
+
+// ========================================
+// PANTALLA DE CARGA
+// ========================================
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+
+  background-color: $color-primary-dark;
+  color: $color-cream;
+
+  opacity: 1;
+  transition: opacity 450ms ease;
+
+  &--hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // Escenario principal
+  &__scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  // Las imágenes comparten la escala y el encuadre del habitáculo.
+  &__visual {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 177.684dvh);
+    aspect-ratio: 1672 / 941;
+    transform: translate(-50%, -50%);
+  }
+
+  // Imagen del habitáculo
+  &__background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    animation: cockpit-entrance 1.2s ease-out both;
+  }
+
+  // Oscurecimiento cinematográfico
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+      180deg,
+      rgba(0, 25, 15, 0.72) 0%,
+      rgba(0, 25, 15, 0.15) 35%,
+      rgba(0, 20, 12, 0.08) 60%,
+      rgba(0, 20, 12, 0.72) 100%
+    );
+
+    pointer-events: none;
+  }
+
+  // Contenedor del volante
+  &__wheel {
+    position: absolute;
+    z-index: 2;
+
+    left: 28.5%;
+    top: 49%;
+
+    width: 40.7%;
+    aspect-ratio: 1;
+
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  &__wheel-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    transform-origin: 50% 50%;
+    animation: steering 2.6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  &__hands {
+    position: absolute;
+    z-index: 3;
+
+    left: 0.8%;
+    top: 45.4%;
+    width: 55.4%;
+    pointer-events: none;
+  }
+
+  // Identidad del evento
+  &__heading {
+    position: absolute;
+    z-index: 3;
+
+    top: 9%;
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+    animation: content-entrance 900ms ease-out both;
+  }
+
+  &__edition {
+    color: $color-cream;
+    font-size: clamp(0.65rem, 1vw, 0.85rem);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  &__title {
+    margin: 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+
+    color: $color-cream;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.85);
+  }
+
+  &__subtitle {
+    margin: 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(0.85rem, 1.4vw, 1.25rem);
+    font-style: italic;
+
+    color: $color-cream;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+
+  // Indicador de progreso
+  &__progress {
+    position: absolute;
+    z-index: 4;
+
+    bottom: 5%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    width: min(85%, 420px);
+
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  &__status {
+    font-family: Georgia, serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+
+    color: $color-cream;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  &__track {
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+
+    background-color: rgba(245, 240, 230, 0.35);
+  }
+
+  &__bar {
+    width: 35%;
+    height: 100%;
+
+    background-color: $color-leather-light;
+    animation: loading-progress 1.8s ease-in-out infinite;
+  }
+
+  &__values {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+
+    color: $color-cream;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+}
+
+// ========================================
+// ANIMACIONES
+// ========================================
+
+// Movimiento suave de dirección
+@keyframes steering {
+  0%, 100% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+// Entrada de la fotografía
+@keyframes cockpit-entrance {
+  from {
+    opacity: 0.7;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// Aparición de los textos
+@keyframes content-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Barra indeterminada
+@keyframes loading-progress {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(290%);
+  }
+}
+
+// ========================================
+// RESPONSIVE - MOBILE FIRST
+// ========================================
+
+@media (max-aspect-ratio: 1672/941) {
+  .loader__visual {
+    left: min(calc(50% + 38.20206dvh), 88.842dvh);
+  }
+}
+
+// Móvil: 375 px
+@media (min-width: 375px) {
+  .loader {
+    &__progress {
+      bottom: 6%;
+    }
+  }
+}
+
+// Tablet: 768 px
+@media (min-width: 768px) {
+  .loader {
+    &__heading {
+      top: 7%;
+    }
+
+    &__progress {
+      left: 76%;
+      bottom: 12%;
+      width: 34%;
+    }
+  }
+}
+
+// Escritorio: 1440 px
+@media (min-width: 1440px) {
+  .loader {
+    &__heading {
+      top: 8%;
+    }
+
+    &__progress {
+      left: 77%;
+      bottom: 13%;
+      width: 32%;
+    }
+  }
+}
+
+// ========================================
+// ACCESIBILIDAD
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    transition: none;
+
+    &__background,
+    &__wheel-image,
+    &__heading,
+    &__bar {
+      animation: none;
+    }
+  }
+}
