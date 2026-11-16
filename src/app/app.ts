@@ -1,9 +1,10 @@
 
 import { Component, afterNextRender } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CarRibbonsComponent } from './shared/components/car-ribbons/car-ribbons.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, CarRibbonsComponent],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
