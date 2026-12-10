@@ -1,6 +1,35 @@
 <footer class="pie">
-  <div class="pie__marca">
-    <img src="/assets/img/logos/logo-blanco.png" alt="Classic Motor Club" width="640" height="213">
-    <p class="lema">Tradición · Motor · Elegancia</p>
+  <div class="contenedor pie__rejilla">
+    <div class="pie__marca">
+      <img
+        src="/assets/img/logos/logo-blanco.png"
+        alt="Classic Motor Club · I Rally & Concentración Histórica"
+        width="640"
+        height="213"
+        loading="lazy"
+      />
+      <p class="lema">Tradición · Motor · Elegancia</p>
+    </div>
+
+    <nav class="pie__enlaces" aria-label="Pie de página">
+      <h2 class="pie__titulo">El rally</h2>
+      <ul>
+        <li><a routerLink="/itinerario">Itinerario y paradas</a></li>
+        <li><a routerLink="/roadbook">Roadbook y pasaporte</a></li>
+        <li><a routerLink="/vehiculos">Vehículos históricos</a></li>
+        <li><a routerLink="/inscripcion">Inscripción</a></li>
+      </ul>
+    </nav>
+
+    <div class="pie__creditos">
+      <h2 class="pie__titulo">Créditos</h2>
+      <p>Fotografías: Wikimedia Commons, con el autor y la licencia de cada imagen en su ficha.</p>
+      <p>Textos de los vehículos: Wikipedia (CC BY-SA 4.0).</p>
+      <p>Mapa: © colaboradores de OpenStreetMap · ruta calculada con OSRM.</p>
+    </div>
   </div>
+
+  <p class="pie__legal">
+    Classic Motor Club · Proyecto DAW · Los horarios y paradas son una propuesta, no reservas confirmadas.
+  </p>
 </footer>
