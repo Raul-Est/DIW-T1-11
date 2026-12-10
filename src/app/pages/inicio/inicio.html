@@ -1,0 +1,108 @@
+<!-- HERO: foto de un coche del catálogo con el texto encima -->
+<section class="hero contenedor" aria-labelledby="hero-titulo">
+  <div class="hero__marco">
+    @if (protagonista(); as coche) {
+      <img
+        class="hero__foto"
+        [src]="coche.imagenes[0].foto"
+        [alt]="coche.imagenes[0].textoAlternativo ?? coche.marca + ' ' + coche.modelo"
+        fetchpriority="high"
+        width="1920"
+        height="1280"
+      />
+    }
+    <div class="hero__velo"></div>
+
+    <div class="hero__texto">
+      <p class="antetitulo">Tradición · Motor · Elegancia</p>
+      <h1 id="hero-titulo" class="titular">I Rally &amp; Concentración Histórica</h1>
+      <p class="lema">El espíritu del automovilismo clásico</p>
+      <p class="hero__ruta">Los Puertos de la Leyenda · Canencia y Navafría · homenaje al Rally RACE de 1969</p>
+      <a class="boton" routerLink="/itinerario">Descubrir el evento</a>
+    </div>
+
+    @if (protagonista(); as coche) {
+      <a class="hero__pie" [routerLink]="['/vehiculos', coche.slug]">
+        {{ coche.anio }} · {{ coche.marca }} {{ coche.modelo }} <span aria-hidden="true">→</span>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- CIFRAS DEL RALLY (cuentakilómetros) -->
+<section class="cifras contenedor" aria-label="El rally en cifras" appRevelar>
+  <div class="cifra">
+    <app-contador [valor]="eventos.distanciaTotal()" formato="1.1-1" />
+    <span>kilómetros</span>
+  </div>
+  <div class="cifra">
+    <app-contador [valor]="eventos.evento.value()?.etapas?.length ?? 3" />
+    <span>etapas</span>
+  </div>
+  <div class="cifra">
+    <app-contador [valor]="eventos.paradas().length || 4" />
+    <span>paradas gastronómicas</span>
+  </div>
+  <div class="cifra">
+    <app-contador [valor]="catalogo.value().length" />
+    <span>clásicos en el garaje</span>
+  </div>
+</section>
+
+<app-separador />
+
+<!-- TRES TARJETAS -->
+<section class="tarjetas contenedor" aria-label="Secciones">
+  @for (tarjeta of tarjetas(); track tarjeta.ruta) {
+    <a class="tarjeta" [routerLink]="tarjeta.ruta" appRevelar>
+      @if (tarjeta.foto; as foto) {
+        <img [src]="foto.miniatura" [alt]="foto.textoAlternativo ?? ''" loading="lazy" width="500" height="333" />
+      }
+      <span class="tarjeta__barra">{{ tarjeta.titulo }}</span>
+      <span class="tarjeta__texto">{{ tarjeta.texto }}</span>
+    </a>
+  }
+</section>
+
+<!-- CINTAS DE COCHES: se cargan al llegar a ellas -->
+<section class="galeria" aria-labelledby="galeria-titulo">
+  <div class="contenedor">
+    <p class="antetitulo">Galería del garaje</p>
+    <h2 id="galeria-titulo" class="subtitular galeria__titulo">Clásicos inscritos</h2>
+  </div>
+  @defer (on viewport) {
+    <app-cintas-coches />
+  } @placeholder {
+    <div class="galeria__hueco" aria-hidden="true"></div>
+  } @loading (minimum 300ms) {
+    <p class="estado-carga">Arrancando motores…</p>
+  }
+</section>
+
+<!-- LAS PARADAS: restaurantes y qué se celebra en cada uno -->
+<section class="paradas" aria-labelledby="paradas-titulo">
+  <div class="contenedor paradas__contenido">
+    <header class="paradas__cabecera" appRevelar>
+      <p class="antetitulo antetitulo--izquierda">Cuatro controles, cuatro celebraciones</p>
+      <h2 id="paradas-titulo" class="subtitular">Del desayuno en Cruz Verde a la comida de clausura en La Granja</h2>
+      <p>
+        Cada control del rally es un restaurante de la sierra: allí se sella el pasaporte, se reagrupan
+        los equipos y se celebra el camino recorrido.
+      </p>
+    </header>
+
+    @if (eventos.evento.isLoading()) {
+      <p class="estado-carga">Cargando las paradas…</p>
+    } @else if (eventos.evento.error()) {
+      <p class="estado-carga" role="alert">No se han podido cargar las paradas (data/evento.json).</p>
+    } @else {
+      <ol class="paradas__lista">
+        @for (parada of eventos.paradas(); track parada.id) {
+          <li appRevelar><app-tarjeta-parada [parada]="parada" [compacta]="true" /></li>
+        }
+      </ol>
+    }
+
+    <p class="paradas__mas"><a class="boton boton--verde" routerLink="/itinerario">Ver el mapa del recorrido</a></p>
+  </div>
+</section>

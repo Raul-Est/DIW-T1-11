@@ -1,0 +1,249 @@
+@use 'variables' as *;
+
+// ---------- HERO ----------
+// Foto, velo, texto y pie van en la MISMA área ("hero") y se superponen.
+// Cada uno se coloca dentro de ella con align-self y justify-self.
+.hero {
+  margin-top: 1.5rem;
+
+  &__marco {
+    display: grid;
+    grid-template-rows: clamp(460px, 78vh, 720px);
+    grid-template-areas: 'hero';
+    overflow: hidden;
+    border: 3px solid transparent;
+    border-radius: 22px;
+    background:
+      linear-gradient($color-primary-dark, $color-primary-dark) padding-box,
+      $chrome-border border-box;
+    box-shadow: 0 30px 60px -30px rgba(0, 45, 27, 0.8);
+  }
+
+  &__foto,
+  &__velo,
+  &__texto,
+  &__pie {
+    grid-area: hero;
+  }
+
+  &__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: hero-zoom 18s ease-out both;
+  }
+
+  // position: relative para pintarse encima de la foto (la foto tiene transform por la animación)
+  &__velo {
+    position: relative;
+    background:
+      linear-gradient(90deg, rgba(0, 45, 27, 0.92) 0%, rgba(0, 45, 27, 0.65) 45%, rgba(0, 45, 27, 0.05) 80%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.45), transparent 40%);
+  }
+
+  &__texto {
+    position: relative;
+    align-self: center;
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    max-width: 640px;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    color: $color-cream;
+  }
+
+  &__texto .antetitulo {
+    color: $color-chrome;
+  }
+
+  &__texto .titular {
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  &__texto .lema {
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    color: $color-leather-light;
+  }
+
+  &__ruta {
+    max-width: 30rem;
+    font-size: 0.98rem;
+    opacity: 0.9;
+  }
+
+  // Esquina de abajo a la derecha
+  &__pie {
+    position: relative;
+    align-self: end;
+    justify-self: end;
+    margin: 1rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(0, 45, 27, 0.75);
+    color: $color-cream;
+    font-family: $font-serif;
+    font-size: 0.85rem;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+// ---------- CIFRAS ----------
+// auto-fit: 2 columnas en móvil y 4 en pantallas anchas, sin media queries
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.cifra {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1.2rem 0.5rem;
+  border-radius: $radius;
+  background: $color-primary;
+  color: $color-cream;
+  text-align: center;
+  box-shadow: $shadow-card;
+
+  app-contador {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    color: $color-leather-light;
+  }
+
+  span {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+}
+
+// ---------- TARJETAS ----------
+// 1 columna en móvil y 3 desde tablet (auto-fit)
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+}
+
+// Foto, barra de título y texto, uno debajo de otro
+.tarjeta {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: $radius;
+  background:
+    linear-gradient($color-white, $color-white) padding-box,
+    $chrome-border border-box;
+  box-shadow: $shadow-card;
+  color: $color-text;
+  text-decoration: none;
+  transition: transform 0.3s;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+
+  &__barra {
+    padding: 0.75rem 1rem;
+    border-top: 2px solid $color-chrome;
+    background: linear-gradient(180deg, #7d3442, $color-burgundy);
+    color: $color-cream;
+    font-family: $font-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  &__texto {
+    padding: 0.9rem 1.1rem 1.2rem;
+    text-align: center;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+// ---------- GALERÍA ----------
+.galeria {
+  margin-top: 4rem;
+  text-align: center;
+
+  .antetitulo {
+    color: $color-leather;
+  }
+
+  &__titulo {
+    margin-top: 0.4rem;
+    color: $color-primary;
+  }
+
+  &__hueco {
+    height: 420px;
+  }
+}
+
+// ---------- PARADAS ----------
+.paradas {
+  margin-top: 5rem;
+  padding: 4rem 0;
+  border-block: 1px solid rgba(112, 119, 123, 0.25);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(166, 118, 80, 0.14), transparent 45%),
+    $color-white;
+
+  &__contenido {
+    display: grid;
+    gap: 2rem;
+  }
+
+  &__cabecera {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 46rem;
+  }
+
+  &__cabecera .antetitulo {
+    color: $color-leather;
+  }
+
+  &__cabecera .subtitular {
+    color: $color-primary;
+  }
+
+  // 1 columna en móvil, 2 en tablet y 4 en escritorio (auto-fit)
+  &__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.2rem;
+    list-style: none;
+  }
+
+  &__mas {
+    text-align: center;
+  }
+}

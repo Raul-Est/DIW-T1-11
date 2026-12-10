@@ -1,0 +1,138 @@
+@use 'variables' as *;
+
+.cintas-coches {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.5rem;
+  padding: 48px 0 16px;
+  overflow: hidden;
+}
+
+// Botones de marca en rejilla: caben los que quepan por fila (auto-fill)
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 8px;
+  width: min(100% - 2rem, #{$max-width});
+  margin-inline: auto;
+
+  &__chip {
+    padding: 8px 14px;
+    border: 1px solid $color-primary;
+    border-radius: 999px;
+    background: transparent;
+    color: $color-primary;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: $color-primary;
+      color: $color-text-light;
+    }
+  }
+}
+
+// Desde, hasta y "Quitar años" en fila, centrados
+.anios {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+
+  &__campo {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  select {
+    padding: 6px 10px;
+  }
+}
+
+// Las dos bandas en la MISMA celda de la rejilla (grid-area: 1 / 1):
+// así se superponen y se cruzan en el centro formando una X
+.cintas {
+  --angulo: 5deg;
+  --alto: clamp(64px, 8vw, 110px);
+
+  display: grid;
+  align-items: center;
+  // Alto suficiente para que la X quepa a cualquier ancho
+  height: calc(var(--alto) + 120cqw * sin(var(--angulo)) + 24px);
+}
+
+.cinta {
+  grid-area: 1 / 1;
+  // Más ancha que la pantalla para que al girar no se vean los extremos
+  margin-inline: -15%;
+  height: var(--alto);
+  overflow: hidden;
+  border-block: 2px solid $color-chrome;
+  background: $color-primary-dark;
+  color: $color-text-light;
+  white-space: nowrap;
+
+  &--arriba {
+    transform: rotate(calc(var(--angulo) * -1));
+  }
+
+  &--abajo {
+    transform: rotate(var(--angulo));
+    background: $color-burgundy;
+  }
+
+  // Pista, grupo y foto colocan sus hijos en fila con grid-auto-flow: column
+  &__pista {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    height: 100%;
+    width: max-content;
+    will-change: transform;
+  }
+
+  &__grupo {
+    display: grid;
+    grid-auto-flow: column;
+    align-items: center;
+  }
+}
+
+.foto {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 0.6em;
+
+  &__imagen {
+    width: calc(var(--alto) * 1.8);
+    height: calc(var(--alto) - 16px);
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  &__nombre {
+    margin-right: 0.4em;
+    font-family: $font-serif;
+    font-size: clamp(0.65rem, 1vw, 0.85rem);
+    line-height: 1;
+  }
+
+  &__nombre b {
+    margin-left: 0.3em;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 600px) {
+  .cintas-coches {
+    padding: 32px 0 8px;
+  }
+
+  .cintas {
+    --angulo: 9deg;
+  }
+}

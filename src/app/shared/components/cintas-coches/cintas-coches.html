@@ -1,0 +1,95 @@
+<section class="cintas-coches" aria-label="Galería de coches">
+
+  <!-- Filtro por marca -->
+  <div class="chips" role="group" aria-label="Filtrar por marca">
+    <button
+      type="button"
+      class="chips__chip"
+      [attr.aria-pressed]="marcaElegida() === null"
+      (click)="elegirMarca(null)"
+    >
+      Todas
+    </button>
+    @for (marca of marcas(); track marca) {
+      <button
+        type="button"
+        class="chips__chip"
+        [attr.aria-pressed]="marcaElegida() === marca"
+        (click)="elegirMarca(marca)"
+      >
+        {{ marca }}
+      </button>
+    }
+  </div>
+
+  <!-- Filtro por años -->
+  <div class="anios" role="group" aria-label="Filtrar por año">
+    <label class="anios__campo">
+      Desde
+      <select (change)="cambiarDesde($any($event.target).value)">
+        <option value="" [selected]="desde() === null">Cualquiera</option>
+        @for (anio of anios(); track anio) {
+          <option [value]="anio" [selected]="desde() === anio">{{ anio }}</option>
+        }
+      </select>
+    </label>
+    <label class="anios__campo">
+      Hasta
+      <select (change)="cambiarHasta($any($event.target).value)">
+        <option value="" [selected]="hasta() === null">Cualquiera</option>
+        @for (anio of anios(); track anio) {
+          <option [value]="anio" [selected]="hasta() === anio">{{ anio }}</option>
+        }
+      </select>
+    </label>
+    @if (hayAnios()) {
+      <button type="button" class="chips__chip" (click)="quitarAnios()">Quitar años</button>
+    }
+  </div>
+
+  <!-- Bandas -->
+  @if (cargando()) {
+    <p class="estado-carga">Cargando coches...</p>
+  } @else if (error()) {
+    <p class="estado-carga" role="alert">No se han podido cargar los coches.</p>
+  } @else if (!hayResultados()) {
+    <p class="estado-carga">No hay coches con estos filtros.</p>
+  } @else {
+    <div class="cintas" #cintas>
+      <!-- Cada banda lleva el grupo de fotos dos veces para que el bucle no tenga corte -->
+      <div class="cinta cinta--arriba">
+        <div class="cinta__pista">
+          <ng-container *ngTemplateOutlet="grupo; context: { $implicit: fotosArriba(), copia: false }" />
+          <ng-container *ngTemplateOutlet="grupo; context: { $implicit: fotosArriba(), copia: true }" />
+        </div>
+      </div>
+
+      <div class="cinta cinta--abajo">
+        <div class="cinta__pista">
+          <ng-container *ngTemplateOutlet="grupo; context: { $implicit: fotosAbajo(), copia: false }" />
+          <ng-container *ngTemplateOutlet="grupo; context: { $implicit: fotosAbajo(), copia: true }" />
+        </div>
+      </div>
+    </div>
+  }
+</section>
+
+<!-- Grupo de fotos. La copia se oculta a los lectores de pantalla para no leerla dos veces -->
+<ng-template #grupo let-fotos let-copia="copia">
+  <div class="cinta__grupo" [attr.aria-hidden]="copia || null">
+    @for (foto of fotos; track $index) {
+      <figure class="foto">
+        <img
+          class="foto__imagen"
+          [src]="foto.miniatura"
+          [alt]="foto.textoAlternativo || foto.marca + ' ' + foto.modelo"
+          loading="lazy"
+          decoding="async"
+          width="500"
+          height="333"
+        />
+        <figcaption class="foto__nombre">{{ foto.marca }} {{ foto.modelo }} <b>/</b></figcaption>
+      </figure>
+    }
+  </div>
+</ng-template>
