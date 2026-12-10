@@ -25,6 +25,38 @@ $color-burgundy: #682B37;
 $color-text: #202820;
 $color-text-light: #F5F0E6;
 
-// ========================================
+// ===================================
 /* Fin Paleta Colores Classic Motor*/
-// ========================================
+// ===================================
+
+
+
+// ==================================
+/* Sass para las páginas del rally */
+// ==================================
+
+// Tipografía (la misma familia serif que el loader)
+$font-serif: Georgia, 'Times New Roman', serif;
+$font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// Medidas comunes
+$radius: 14px;
+$radius-sm: 8px;
+$header-h: 76px;
+$max-width: 1240px;
+
+// Sombras y relieves "cromados" de las maquetas
+$shadow-card: 0 14px 30px -18px rgba(0, 45, 27, 0.55);
+$shadow-plate: 0 10px 24px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+$chrome-border: linear-gradient(180deg, #f4f4f4 0%, $color-chrome 40%, $color-chrome-dark 100%);
+
+// Cuero del botón principal
+$leather-gradient: linear-gradient(180deg, #a5683f 0%, $color-leather 55%, #5e3824 100%);
+
+// Puntos de corte (mobile y ordenador)
+$bp-tablet: 768px;
+$bp-desktop: 1100px;
+
+// =======================================
+/* Fin Sass para las páginas del rally */
+// ======================================

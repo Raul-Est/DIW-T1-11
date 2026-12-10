@@ -1,0 +1,191 @@
+@use 'variables' as *;
+
+// ========================================
+// PIEZAS REUTILIZABLES
+// ========================================
+
+.contenedor {
+  width: min(100% - 2rem, #{$max-width});
+  margin-inline: auto;
+}
+
+// Titulares serif como en las maquetas
+.titular {
+  font-family: $font-serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.subtitular {
+  font-family: $font-serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.lema {
+  font-family: $font-serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+}
+
+// TRADICIÓN · MOTOR · ELEGANCIA con filetes a los lados.
+// Filete, texto y filete en fila (grid-auto-flow: column), centrados
+.antetitulo {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  font-family: $font-serif;
+  font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: '';
+    width: clamp(2rem, 8vw, 6rem);
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  // Variante alineada a la izquierda y sin el filete de delante
+  &--izquierda {
+    justify-content: start;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.dato {
+  font-family: $font-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+// Botón principal de cuero
+.boton {
+  display: inline-grid;
+  grid-auto-flow: column;
+  place-items: center;
+  place-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  border: 1px solid rgba(245, 240, 230, 0.55);
+  border-radius: 10px;
+  background: $leather-gradient;
+  color: $color-cream;
+  font-family: $font-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  // Variante sobria: verde con filo cromado
+  &--verde {
+    background: linear-gradient(180deg, #0b5a35, $color-primary 60%, $color-primary-dark);
+  }
+
+  // Variante contorno
+  &--linea {
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
+    box-shadow: none;
+  }
+}
+
+// Placa con marco cromado (tarjetas, cabecera, hero)
+.placa {
+  position: relative;
+  border-radius: $radius;
+  border: 2px solid transparent;
+  background:
+    linear-gradient($color-cream, $color-cream) padding-box,
+    $chrome-border border-box;
+  box-shadow: $shadow-card;
+}
+
+.nota {
+  font-size: 0.85rem;
+  color: $color-chrome-dark;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Mensaje de carga o de error al leer los datos
+.estado-carga {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-family: $font-serif;
+  font-style: italic;
+  color: $color-chrome-dark;
+}
+
+// ==========================
+// REVELADO AL HACER SCROLL 
+// ===========================
+
+.revelar {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ============================================
+// TRANSICIONES ENTRE PÁGINAS (View Transitions)
+// =============================================
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
