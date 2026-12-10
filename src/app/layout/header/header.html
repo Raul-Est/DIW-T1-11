@@ -1,0 +1,35 @@
+<header class="placa">
+  <a class="marca" routerLink="/inicio" (click)="cerrar()">
+    <img class="marca__escudo" src="/assets/img/logos/escudo.png" alt="Escudo del Classic Motor Club" width="220" height="220">
+    <span class="marca__nombre">Classic Motor Club</span>
+    <span class="marca__evento">I Rally &amp; Concentración Histórica</span>
+  </a>
+
+  <button
+    type="button"
+    class="menu-boton"
+    aria-label="Menú"
+    [attr.aria-expanded]="abierto()"
+    aria-controls="menu-principal"
+    (click)="alternar()"
+  >
+    <span class="menu-boton__barras" aria-hidden="true"></span>
+  </button>
+
+  <nav id="menu-principal" class="menu" [class.menu--abierto]="abierto()" aria-label="Principal">
+    <ul class="menu__lista">
+      @for (enlace of enlaces; track enlace.ruta) {
+        <li>
+          <a
+            class="menu__enlace"
+            [routerLink]="enlace.ruta"
+            routerLinkActive="menu__enlace--activo"
+            ariaCurrentWhenActive="page"
+            (click)="cerrar()"
+          >{{ enlace.texto }}</a>
+        </li>
+      }
+      <li><a class="menu__enlace" routerLink="/inscripcion" routerLinkActive="menu__enlace--activo" ariaCurrentWhenActive="page" (click)="cerrar()">Inscripción</a></li>
+    </ul>
+  </nav>
+</header>

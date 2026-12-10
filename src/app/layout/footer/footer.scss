@@ -1,0 +1,80 @@
+@use 'variables' as *;
+
+.pie {
+  margin-top: 4rem;
+  padding: 3rem 0 1.5rem;
+  border-top: 4px solid $color-chrome-dark;
+  background: $color-primary-dark;
+  color: $color-cream;
+  font-size: 0.92rem;
+
+  // Móvil: una columna. Tablet y escritorio: tres columnas 
+  &__rejilla {
+    display: grid;
+    grid-template-areas:
+      'marca'
+      'enlaces'
+      'creditos';
+    gap: 2rem;
+  }
+
+  &__marca {
+    grid-area: marca;
+  }
+
+  &__enlaces {
+    grid-area: enlaces;
+  }
+
+  &__creditos {
+    grid-area: creditos;
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+
+  &__marca img {
+    width: min(320px, 100%);
+    height: auto;
+  }
+
+  &__marca .lema {
+    margin-top: 0.5rem;
+    color: $color-chrome;
+  }
+
+  &__titulo {
+    margin-bottom: 0.6rem;
+    font-family: $font-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-leather-light;
+  }
+
+  &__enlaces ul {
+    display: grid;
+    gap: 0.35rem;
+    list-style: none;
+  }
+
+  a {
+    color: $color-cream;
+  }
+
+  &__legal {
+    margin-top: 2.5rem;
+    padding: 1rem 1rem 0;
+    border-top: 1px solid rgba(192, 192, 192, 0.25);
+    font-size: 0.8rem;
+    text-align: center;
+    color: $color-chrome;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .pie__rejilla {
+    grid-template-columns: 1.3fr 1fr 1.4fr;
+    grid-template-areas: 'marca enlaces creditos';
+  }
+}

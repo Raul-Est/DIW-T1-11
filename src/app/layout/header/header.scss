@@ -1,0 +1,231 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  padding: 10px clamp(8px, 2vw, 20px) 0;
+}
+
+// Placa verde con filo cromado.
+// Móvil: marca a la izquierda y botón del menú a la derecha.
+// Escritorio: marca a la izquierda y menú a la derecha.
+.placa {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'marca boton';
+  align-items: center;
+  gap: 1rem;
+  max-width: $max-width + 80px;
+  min-height: $header-h - 10px;
+  margin-inline: auto;
+  padding: 6px 12px 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, #0a5232, $color-primary 45%, $color-primary-dark) padding-box,
+    $chrome-border border-box;
+  box-shadow: $shadow-plate;
+  color: $color-cream;
+}
+
+// Escudo a la izquierda ocupando dos filas; nombre y evento a su derecha
+.marca {
+  grid-area: marca;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'escudo nombre'
+    'escudo evento';
+  align-items: center;
+  column-gap: 10px;
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+
+  &__escudo {
+    grid-area: escudo;
+    width: 52px;
+    height: auto;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  }
+
+  &__nombre {
+    grid-area: nombre;
+    align-self: end;
+    font-family: $font-serif;
+    font-weight: 700;
+    font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  &__evento {
+    grid-area: evento;
+    align-self: start;
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: $color-chrome;
+  }
+}
+
+// Botón hamburguesa: tres barras que se convierten en una X
+.menu-boton {
+  grid-area: boton;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(192, 192, 192, 0.6);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  color: $color-cream;
+
+  &__barras,
+  &__barras::before,
+  &__barras::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  &__barras {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+
+    &::before {
+      top: -7px;
+    }
+
+    &::after {
+      top: 7px;
+    }
+  }
+
+  &[aria-expanded='true'] &__barras {
+    background: transparent;
+  }
+
+  &[aria-expanded='true'] &__barras::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &[aria-expanded='true'] &__barras::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+// Móvil: el menú se despliega debajo de la placa
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  display: none;
+  padding: 1rem;
+  border-radius: 14px;
+  background: $color-primary-dark;
+  box-shadow: $shadow-plate;
+
+  &--abierto {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__lista {
+    display: grid;
+    list-style: none;
+  }
+
+  &__enlace {
+    display: block;
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid rgba(192, 192, 192, 0.2);
+    color: $color-cream;
+    font-family: $font-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &--activo {
+      color: $color-leather-light;
+    }
+  }
+
+  &__cta {
+    justify-self: start;
+  }
+}
+
+// Escritorio: el menú va dentro de la placa, en fila (grid-auto-flow: column)
+@media (min-width: $bp-desktop) {
+  .placa {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'marca menu';
+  }
+
+  .menu-boton {
+    display: none;
+  }
+
+  .menu {
+    grid-area: menu;
+    position: static;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: end;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+
+    &__lista {
+      grid-auto-flow: column;
+      gap: 0.25rem;
+    }
+
+    &__enlace {
+      position: relative;
+      padding: 0.5rem 0.8rem;
+      border: 0;
+      font-size: 0.92rem;
+
+      // Raya de cuero debajo del enlace activo o con el ratón encima
+      &::after {
+        content: '';
+        position: absolute;
+        right: 0.8rem;
+        bottom: 0.2rem;
+        left: 0.8rem;
+        height: 2px;
+        background: $color-leather-light;
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+
+      &:hover::after,
+      &--activo::after {
+        transform: scaleX(1);
+      }
+    }
+
+    &__cta {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .marca__escudo {
+    width: 58px;
+  }
+}

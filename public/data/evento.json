@@ -1,0 +1,219 @@
+{
+  "id": 1,
+  "codigo": "classic-motor-1",
+  "nombre": "I Rally & Concentración Histórica Classic Motor",
+  "descripcion": "Encuentro de automóviles históricos y pruebas de regularidad por los puertos de la Sierra de Guadarrama: Canencia y Navafría, inspirado en el Rally de España RACE de 1969.",
+  "fechaInicio": null,
+  "fechaFin": null,
+  "lugarEncuentro": "Asador Guillermo · Puerto de la Cruz Verde",
+  "latitud": 40.5590182,
+  "longitud": -4.1968241,
+  "paradas": [
+    {
+      "id": 1,
+      "numero": 1,
+      "tipo": "salida",
+      "establecimiento": "Asador Guillermo",
+      "localidad": "Puerto de la Cruz Verde",
+      "ubicacion": "Puerto de la Cruz Verde (Madrid)",
+      "horaLlegada": "08:00:00",
+      "horaSalida": "09:00:00",
+      "celebracion": "Desayuno, entrega de dorsales y salida",
+      "descripcion": "Probablemente uno de los puntos de encuentro moteros más emblemáticos de Madrid, vinculado también a la memoria de Ángel Nieto. Desayuno, entrega de dorsales y salida.",
+      "kmDesdeSalida": 0,
+      "latitud": 40.5590182,
+      "longitud": -4.1968241,
+      "puntoControlId": 1,
+      "sobreLugar": "Paso de montaña de la sierra de Guadarrama a 1.256 m de altitud, entre San Lorenzo de El Escorial y Robledo de Chavela, flanqueado por Las Machotas al este y el cerro de San Benito al oeste.",
+      "fuenteLugar": "https://es.wikipedia.org/wiki/Puerto_de_la_Cruz_Verde"
+    },
+
+    {
+      "id": 2,
+      "numero": 2,
+      "tipo": "control",
+      "establecimiento": "Restaurante Bar España",
+      "localidad": "Miraflores de la Sierra",
+      "ubicacion": "Plaza del Álamo, Miraflores de la Sierra",
+      "horaLlegada": "10:45:00",
+      "horaSalida": "11:30:00",
+      "celebracion": "Café de media mañana y sellado del pasaporte",
+      "descripcion": "Parada en un restaurante tradicional situado en la Plaza del Álamo, antes del tramo de Canencia.",
+      "kmDesdeSalida": 60.7,
+      "latitud": 40.8137532,
+      "longitud": -3.7667236,
+      "puntoControlId": 2,
+      "sobreLugar": "Municipio de la Comunidad de Madrid a 49 km de la capital, en una ladera de la sierra orientada al sur, de donde parten las carreteras de los puertos de Canencia y La Morcuera. Se llamó Porquerizas de la Sierra hasta que, según la leyenda, Isabel de Borbón lo rebautizó con su nombre actual.",
+      "fuenteLugar": "https://es.wikipedia.org/wiki/Miraflores_de_la_Sierra"
+    },
+
+    {
+      "id": 3,
+      "numero": 3,
+      "tipo": "control",
+      "establecimiento": "Restaurante Leoncito",
+      "localidad": "Lozoya",
+      "ubicacion": "Lozoya, valle del Lozoya",
+      "horaLlegada": "12:15:00",
+      "horaSalida": "12:55:00",
+      "celebracion": "Aperitivo y reagrupamiento antes de Navafría",
+      "descripcion": "Restaurante de ambiente informal y motero, antes de afrontar el puerto de Navafría.",
+      "kmDesdeSalida": 90.6,
+      "latitud": 40.9513281,
+      "longitud": -3.7917078,
+      "puntoControlId": 5,
+      "sobreLugar": "Municipio de la Sierra Norte de Madrid, en el valle alto del Lozoya, atravesado por el río del mismo nombre, que se embalsa en Pinilla. De aquí sale la carretera del puerto de Navafría, el único que comunica directamente el valle con Segovia.",
+      "fuenteLugar": "https://es.wikipedia.org/wiki/Lozoya_(Madrid)"
+    },
+
+    {
+      "id": 4,
+      "numero": 4,
+      "tipo": "meta",
+      "establecimiento": "Restaurante Casa Zaca",
+      "localidad": "La Granja de San Ildefonso",
+      "ubicacion": "Real Sitio de San Ildefonso (Segovia)",
+      "horaLlegada": "14:00:00",
+      "horaSalida": null,
+      "celebracion": "Comida final y entrega de premios",
+      "descripcion": "Restaurante histórico fundado en 1940, ubicado en una antigua casa de postas. Comida final y entrega de premios.",
+      "kmDesdeSalida": 144.5,
+      "latitud": 40.8981268,
+      "longitud": -4.0054013,
+      "puntoControlId": 8,
+      "sobreLugar": "El Real Sitio de San Ildefonso, en la provincia de Segovia, reúne La Granja, Valsaín, La Pradera de Navalhorno y Riofrío. Entre sus monumentos destacan el Palacio Real de La Granja y la Real Fábrica de Cristales.",
+      "fuenteLugar": "https://es.wikipedia.org/wiki/Real_Sitio_de_San_Ildefonso"
+    }
+  ],
+  "etapas": [
+    {
+      "id": 1,
+      "numero": 1,
+      "nombre": "Cruz Verde – Miraflores de la Sierra",
+      "origen": "Puerto de la Cruz Verde",
+      "destino": "Miraflores de la Sierra",
+      "horaSalida": "09:00:00",
+      "horaLlegada": "10:45:00",
+      "distanciaKm": 60.7,
+      "descripcion": "Recorrido por el piedemonte de la sierra de Guadarrama, desde el puerto de la Cruz Verde hasta la Plaza del Álamo de Miraflores.",
+      "puntos": [
+        {
+          "id": 1,
+          "etapaId": 1,
+          "numero": 1,
+          "tipo": "salida",
+          "nombre": "Cruz Verde · Asador Guillermo",
+          "horaPrevista": "09:00:00",
+          "kmDesdeSalida": 0,
+          "latitud": 40.5590182,
+          "longitud": -4.1968241
+        },
+        {
+          "id": 2,
+          "etapaId": 1,
+          "numero": 2,
+          "tipo": "control",
+          "nombre": "Miraflores de la Sierra · Restaurante Bar España",
+          "horaPrevista": "10:45:00",
+          "kmDesdeSalida": 60.7,
+          "latitud": 40.8137532,
+          "longitud": -3.7667236
+        }
+      ]
+    },
+
+    {
+      "id": 2,
+      "numero": 2,
+      "nombre": "Miraflores – Lozoya por el puerto de Canencia",
+      "origen": "Miraflores de la Sierra",
+      "destino": "Lozoya",
+      "horaSalida": "11:30:00",
+      "horaLlegada": "12:15:00",
+      "distanciaKm": 29.9,
+      "descripcion": "Subida al puerto de Canencia (1.524 m), en la vertiente sur de la sierra de Guadarrama y uno de los tramos del Rally de España RACE de 1969, y bajada al valle del Lozoya.",
+      "puntos": [
+        {
+          "id": 3,
+          "etapaId": 2,
+          "numero": 1,
+          "tipo": "salida",
+          "nombre": "Miraflores de la Sierra · Restaurante Bar España",
+          "horaPrevista": "11:30:00",
+          "kmDesdeSalida": 60.7,
+          "latitud": 40.8137532,
+          "longitud": -3.7667236
+        },
+        {
+          "id": 4,
+          "etapaId": 2,
+          "numero": 2,
+          "tipo": "reagrupamiento",
+          "nombre": "Puerto de Canencia (1.524 m)",
+          "horaPrevista": "11:45:00",
+          "kmDesdeSalida": 68.3,
+          "latitud": 40.8688755,
+          "longitud": -3.7637894
+        },
+        {
+          "id": 5,
+          "etapaId": 2,
+          "numero": 3,
+          "tipo": "control",
+          "nombre": "Lozoya · Restaurante Leoncito",
+          "horaPrevista": "12:15:00",
+          "kmDesdeSalida": 90.6,
+          "latitud": 40.9513281,
+          "longitud": -3.7917078
+        }
+      ]
+    },
+
+    {
+      "id": 3,
+      "numero": 3,
+      "nombre": "Lozoya – La Granja por el puerto de Navafría",
+      "origen": "Lozoya",
+      "destino": "La Granja de San Ildefonso",
+      "horaSalida": "12:55:00",
+      "horaLlegada": "14:00:00",
+      "distanciaKm": 53.9,
+      "descripcion": "Subida al puerto de Navafría (1.773 m), el único que une directamente el valle del Lozoya con la provincia de Segovia, y bajada por la vertiente segoviana hasta el Real Sitio de San Ildefonso.",
+      "puntos": [
+        {
+          "id": 6,
+          "etapaId": 3,
+          "numero": 1,
+          "tipo": "salida",
+          "nombre": "Lozoya · Restaurante Leoncito",
+          "horaPrevista": "12:55:00",
+          "kmDesdeSalida": 90.6,
+          "latitud": 40.9513281,
+          "longitud": -3.7917078
+        },
+        {
+          "id": 7,
+          "etapaId": 3,
+          "numero": 2,
+          "tipo": "reagrupamiento",
+          "nombre": "Puerto de Navafría (1.773 m)",
+          "horaPrevista": "13:10:00",
+          "kmDesdeSalida": 102.1,
+          "latitud": 40.9866445,
+          "longitud": -3.8140572
+        },
+        {
+          "id": 8,
+          "etapaId": 3,
+          "numero": 3,
+          "tipo": "meta",
+          "nombre": "La Granja de San Ildefonso · Casa Zaca",
+          "horaPrevista": "14:00:00",
+          "kmDesdeSalida": 144.5,
+          "latitud": 40.8981268,
+          "longitud": -4.0054013
+        }
+      ]
+    }
+  ]
+}
