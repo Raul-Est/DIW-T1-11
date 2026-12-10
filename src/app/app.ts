@@ -1,9 +1,7 @@
 
 import { Component, afterNextRender } from '@angular/core';
-import { CarRibbonsComponent } from './shared/components/car-ribbons/car-ribbons.component';
 
 @Component({
-  imports: [CarRibbonsComponent],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
