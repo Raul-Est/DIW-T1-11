@@ -1,0 +1,142 @@
+@if (catalogo.isLoading()) {
+  <p class="estado-carga">Cargando el vehículo…</p>
+} @else if (catalogo.error()) {
+  <p class="estado-carga" role="alert">No se ha podido leer el catálogo (data/vehiculos.json).</p>
+} @else if (vehiculo(); as coche) {
+<article class="ficha contenedor">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a routerLink="/vehiculos">Vehículos</a> <span aria-hidden="true">/</span> {{ coche.marca }} {{ coche.modelo }}
+  </nav>
+
+  <header class="ficha__cabecera">
+    <p class="antetitulo antetitulo--izquierda">Archivo · {{ coche.id | number: '3.0-0' }} · {{ coche.categoria }}</p>
+    <h1 class="titular">
+      <span class="ficha__anio">{{ coche.anio }}</span> {{ coche.marca }} {{ coche.modelo }}
+    </h1>
+    @if (coche.version) {
+      <p class="lema">{{ coche.version }}</p>
+    }
+  </header>
+
+  <div class="ficha__cuerpo">
+    <!-- GALERÍA -->
+    <section class="galeria" aria-label="Fotografías">
+      @if (foto(); as f) {
+        <figure>
+          <div class="galeria__marco">
+            <img
+              class="galeria__foto"
+              [src]="f.foto"
+              [alt]="f.textoAlternativo ?? coche.marca + ' ' + coche.modelo"
+              width="1920"
+              height="1280"
+            />
+            @if (imagenes().length > 1) {
+              <button type="button" class="galeria__flecha galeria__flecha--anterior" (click)="mover(-1)" aria-label="Foto anterior">‹</button>
+              <button type="button" class="galeria__flecha galeria__flecha--siguiente" (click)="mover(1)" aria-label="Foto siguiente">›</button>
+            }
+          </div>
+
+          <figcaption class="galeria__credito">
+            Foto {{ seleccionada() + 1 }} de {{ imagenes().length }} ·
+            @if (f.autor) {
+              {{ f.autor }} ·
+            }
+            @if (f.urlLicencia) {
+              <a [href]="f.urlLicencia" target="_blank" rel="noopener">{{ f.licencia }}</a>
+            } @else {
+              {{ f.licencia ?? 'Licencia pendiente de revisar' }}
+            }
+            @if (f.urlFuente) {
+              · <a [href]="f.urlFuente" target="_blank" rel="noopener">Wikimedia Commons</a>
+            }
+          </figcaption>
+        </figure>
+
+        <ul class="galeria__miniaturas">
+          @for (img of imagenes(); track img.id; let i = $index) {
+            <li>
+              <button
+                type="button"
+                class="galeria__miniatura"
+                [attr.aria-pressed]="i === seleccionada()"
+                [attr.aria-label]="'Ver foto ' + (i + 1)"
+                (click)="seleccionada.set(i)"
+              >
+                <img [src]="img.miniatura" alt="" loading="lazy" width="500" height="333" />
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="estado-carga">Este vehículo todavía no tiene fotografías.</p>
+      }
+    </section>
+
+    <!-- FICHA TÉCNICA -->
+    <aside class="datos" aria-label="Ficha técnica">
+      <h2 class="datos__titulo">Ficha técnica</h2>
+      <dl class="datos__lista">
+        <div class="datos__fila"><dt>Año</dt><dd>{{ coche.anio }}</dd></div>
+        <div class="datos__fila"><dt>Marca</dt><dd>{{ coche.marca }}</dd></div>
+        <div class="datos__fila"><dt>Categoría</dt><dd>{{ coche.categoria }}</dd></div>
+        <div class="datos__fila">
+          <dt>Potencia</dt>
+          <dd>
+            @if (coche.potenciaCv) {
+              {{ coche.potenciaCv | number }} CV
+            } @else {
+              —
+            }
+          </dd>
+        </div>
+        <div class="datos__fila">
+          <dt>Cilindrada</dt>
+          <dd>
+            @if (coche.cilindradaCc) {
+              {{ coche.cilindradaCc | number }} cc
+            } @else {
+              —
+            }
+          </dd>
+        </div>
+        @if (coche.combustible) {
+          <div class="datos__fila"><dt>Combustible</dt><dd>{{ coche.combustible }}</dd></div>
+        }
+        @if (coche.transmision) {
+          <div class="datos__fila"><dt>Transmisión</dt><dd>{{ coche.transmision }}</dd></div>
+        }
+        <div class="datos__fila"><dt>Fotografías</dt><dd>{{ imagenes().length }}</dd></div>
+      </dl>
+
+      @if (coche.fuenteFicha) {
+        <p class="datos__fuente">
+          Potencia y cilindrada: <a [href]="coche.fuenteFicha" target="_blank" rel="noopener">Wikipedia</a>
+        </p>
+      }
+      @if (siguiente(); as slug) {
+        <a class="boton datos__boton" [routerLink]="['/vehiculos', slug]">Siguiente vehículo</a>
+      }
+    </aside>
+  </div>
+
+  <!-- HISTORIA -->
+  @if (parrafos().length) {
+    <section class="historia" aria-labelledby="historia-titulo">
+      <h2 id="historia-titulo" class="subtitular">Historia</h2>
+      @for (parrafo of parrafos(); track $index) {
+        <p>{{ parrafo }}</p>
+      }
+      @if (fuente()) {
+        <p class="nota">{{ fuente() }}</p>
+      }
+    </section>
+  }
+</article>
+} @else {
+  <section class="contenedor">
+    <h1>Vehículo no encontrado</h1>
+    <p>Este vehículo no está en el catálogo.</p>
+    <a routerLink="/vehiculos">Volver a vehículos</a>
+  </section>
+}

@@ -1,0 +1,216 @@
+@use 'variables' as *;
+
+.ficha {
+  padding-top: 2rem;
+
+  &__cabecera {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0 2rem;
+    color: $color-primary;
+  }
+
+  &__cabecera .antetitulo {
+    color: $color-leather;
+  }
+
+  &__anio {
+    color: $color-burgundy;
+  }
+
+  // Móvil: galería y ficha técnica una debajo de otra.
+  // Escritorio: galería (1fr) y ficha técnica (320px) una al lado de otra
+  &__cuerpo {
+    display: grid;
+    grid-template-areas:
+      'galeria'
+      'datos';
+    gap: 2rem;
+  }
+}
+
+.migas {
+  font-size: 0.9rem;
+  color: $color-chrome-dark;
+
+  a {
+    color: $color-primary;
+  }
+}
+
+// ---------- GALERÍA ----------
+.galeria {
+  grid-area: galeria;
+
+  // La foto y las dos flechas comparten celda (grid-area: 1 / 1):
+  // las flechas quedan encima, centradas en vertical y pegadas a cada lado
+  &__marco {
+    display: grid;
+    overflow: hidden;
+    border: 3px solid transparent;
+    border-radius: $radius;
+    background:
+      linear-gradient($color-primary-dark, $color-primary-dark) padding-box,
+      $chrome-border border-box;
+    box-shadow: $shadow-card;
+  }
+
+  &__foto,
+  &__flecha {
+    grid-area: 1 / 1;
+  }
+
+  &__foto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  &__flecha {
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    margin-inline: 0.8rem;
+    border: 1px solid rgba(245, 240, 230, 0.6);
+    border-radius: 50%;
+    background: rgba(0, 45, 27, 0.7);
+    color: $color-cream;
+    font-size: 1.8rem;
+    line-height: 1;
+
+    &--anterior {
+      justify-self: start;
+    }
+
+    &--siguiente {
+      justify-self: end;
+    }
+  }
+
+  &__credito {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: $color-chrome-dark;
+  }
+
+  &__credito a {
+    color: $color-primary;
+  }
+
+  // Miniaturas de mínimo 84px que llenan la fila (auto-fill)
+  &__miniaturas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__miniatura {
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: none;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+
+    &[aria-pressed='true'],
+    &:hover {
+      border-color: $color-leather-light;
+      opacity: 1;
+    }
+  }
+
+  &__miniatura img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+// ---------- FICHA TÉCNICA ----------
+.datos {
+  grid-area: datos;
+  align-self: start;
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: $radius;
+  background: $color-primary;
+  color: $color-cream;
+  box-shadow: $shadow-card;
+
+  &__titulo {
+    font-family: $font-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-leather-light;
+  }
+
+  // Cada fila: nombre del dato a la izquierda (1fr) y valor a la derecha (auto)
+  &__fila {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(192, 192, 192, 0.25);
+  }
+
+  dt {
+    color: $color-chrome;
+  }
+
+  dd {
+    font-family: $font-serif;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  &__fuente {
+    font-size: 0.8rem;
+    color: $color-chrome;
+  }
+
+  &__fuente a {
+    color: inherit;
+  }
+
+  &__boton {
+    margin-top: 0.5rem;
+  }
+}
+
+// ---------- HISTORIA ----------
+.historia {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 48rem;
+  margin-top: 3rem;
+
+  .subtitular {
+    color: $color-primary;
+  }
+
+  // Letra capital en el primer párrafo
+  p:first-of-type::first-letter {
+    float: left;
+    margin: 0.1rem 0.5rem 0 0;
+    font-family: $font-serif;
+    font-size: 3.4rem;
+    line-height: 0.9;
+    color: $color-burgundy;
+  }
+}
+
+@media (min-width: $bp-desktop) {
+  .ficha__cuerpo {
+    grid-template-columns: 1fr 320px;
+    grid-template-areas: 'galeria datos';
+  }
+}
