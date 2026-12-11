@@ -1,0 +1,163 @@
+<section class="contenedor intro">
+  <p class="antetitulo antetitulo--izquierda">Classic Motor · Historic Tour · Edición 01</p>
+  <h1 class="titular">Los Puertos de la Leyenda</h1>
+  <p class="lema">
+    De Cruz Verde a La Granja por Canencia y Navafría, carreteras del 17.º Rally de España RACE de 1969.
+  </p>
+  @if (eventos.evento.hasValue()) {
+    @let evento = eventos.evento.value();
+    <ul class="intro__datos">
+      <li><strong>{{ eventos.distanciaTotal() | number: '1.1-1' }}</strong> km</li>
+      <li><strong>{{ evento.etapas.length }}</strong> etapas</li>
+      <li><strong>{{ eventos.paradas().length }}</strong> controles gastronómicos</li>
+      @if (eventos.ruta.hasValue()) {
+        <li><strong>{{ duracion() }}</strong> de conducción</li>
+      }
+    </ul>
+  }
+</section>
+
+<!-- MAPA: el coche avanza por la ruta real al hacer scroll -->
+@if (eventos.evento.error() || eventos.ruta.error()) {
+  <p class="estado-carga contenedor" role="alert">
+    No se ha podido cargar la ruta (data/evento.json y data/ruta.json).
+  </p>
+} @else {
+  @defer (on viewport; prefetch on idle) {
+    @if (eventos.evento.hasValue() && eventos.ruta.hasValue()) {
+      @let evento = eventos.evento.value();
+      @let ruta = eventos.ruta.value();
+      @if (ruta.coordenadas.length > 1) {
+        <app-mapa-ruta [evento]="evento" [ruta]="ruta" />
+      } @else {
+        <p class="estado-carga" role="alert">El trazado no contiene suficientes coordenadas.</p>
+      }
+    } @else {
+      <p class="estado-carga">Cargando la ruta por carretera…</p>
+    }
+  } @placeholder {
+    <div class="hueco-mapa" aria-hidden="true"></div>
+  }
+}
+
+<app-separador />
+
+<!-- PROGRAMA: tres salidas de etapa y la meta, cada una con su lugar y su restaurante -->
+<section class="contenedor programa" aria-labelledby="programa-titulo">
+  <header class="programa__cabecera">
+    <p class="antetitulo antetitulo--izquierda">Programa</p>
+    <h2 id="programa-titulo" class="subtitular">Tres salidas y una meta</h2>
+    <p>
+      El rally tiene tres tramos. Cada uno arranca en un restaurante de la sierra, donde se sella el pasaporte
+      y se celebra el camino recorrido; la meta espera en La Granja con la comida final y la entrega de premios.
+    </p>
+  </header>
+
+  <ol class="programa__lista">
+    @for (parada of eventos.paradas(); track parada.id) {
+      <li class="paso" [class.paso--meta]="!parada.etapa" [attr.data-etapa]="parada.etapa?.numero ?? 'meta'" appRevelar>
+        <!-- Columna del horario -->
+        <div class="paso__marca">
+          <span class="paso__numero">{{ parada.numero | number: '2.0-0' }}</span>
+          <span class="paso__etiqueta">{{ parada.etiqueta }}</span>
+          <span class="paso__hora">{{ parada.hora | hora }}</span>
+          <span class="paso__km">km {{ parada.kmDesdeSalida | number: '1.1-1' }}</span>
+        </div>
+
+        <article class="paso__tarjeta">
+          <!-- El lugar -->
+          <header class="paso__lugar">
+            <p class="paso__tipo">El lugar</p>
+            <h3>{{ parada.localidad }}</h3>
+            @if (parada.sobreLugar) {
+              <p>{{ parada.sobreLugar }}</p>
+            }
+            @if (parada.fuenteLugar) {
+              <p class="nota">Fuente: <a [href]="parada.fuenteLugar" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0)</p>
+            }
+          </header>
+
+          <!-- El restaurante y lo que se celebra -->
+          <section class="restaurante" [attr.aria-label]="'Restaurante ' + parada.establecimiento">
+            <p class="paso__tipo">El restaurante</p>
+            <h4 class="restaurante__nombre">{{ parada.establecimiento }}</h4>
+            <p class="restaurante__celebracion">
+              <span class="solo-lectores">Qué se celebra: </span>{{ parada.celebracion }}
+            </p>
+            <p>{{ parada.descripcion }}</p>
+            <p class="nota">
+              @if (parada.etapa) {
+                Llegada {{ parada.horaLlegada | hora }} · salida {{ parada.horaSalida | hora }}
+              } @else {
+                Llegada a meta {{ parada.horaLlegada | hora }}
+              }
+              @if (parada.ubicacion) { · {{ parada.ubicacion }} }
+            </p>
+          </section>
+
+          <!-- El tramo que empieza aquí -->
+          @if (parada.etapa; as etapa) {
+            <section class="tramo" [attr.aria-label]="'Etapa ' + etapa.numero">
+              <p class="paso__tipo">Etapa {{ etapa.numero }} · {{ etapa.distanciaKm | number: '1.1-1' }} km</p>
+              <h4 class="tramo__nombre">{{ etapa.nombre }}</h4>
+              <p>{{ etapa.descripcion }}</p>
+              <p class="nota">
+                {{ etapa.horaSalida | hora }} – {{ etapa.horaLlegada | hora }}
+                @if (puertosDe(etapa); as puertos) { · {{ puertos }} }
+                @if (parada.siguiente; as siguiente) { · siguiente parada: {{ siguiente.establecimiento }} }
+              </p>
+            </section>
+          } @else {
+            <section class="tramo tramo--meta" aria-label="Fin del recorrido">
+              <p class="paso__tipo">Fin del recorrido</p>
+              <h4 class="tramo__nombre">{{ eventos.distanciaTotal() | number: '1.1-1' }} km por la sierra de Guadarrama</h4>
+              <p>Clasificación de regularidad, entrega de trofeos y último sello del pasaporte.</p>
+            </section>
+          }
+        </article>
+      </li>
+    } @empty {
+      @if (eventos.evento.isLoading()) {
+        <li class="estado-carga">Cargando el programa…</li>
+      }
+    }
+  </ol>
+
+  @if (eventos.ruta.hasValue()) {
+    @let ruta = eventos.ruta.value();
+    <details class="tramos">
+      <summary>Distancias por carretera entre controles</summary>
+      <table>
+        <thead>
+          <tr><th scope="col">Desde</th><th scope="col">Hasta</th><th scope="col">km</th><th scope="col">min</th></tr>
+        </thead>
+        <tbody>
+          @for (tramo of ruta.tramos; track $index) {
+            <tr>
+              <td>{{ tramo.desde }}</td>
+              <td>{{ tramo.hasta }}</td>
+              <td>{{ tramo.distanciaKm | number: '1.1-1' }}</td>
+              <td>{{ tramo.duracionMin }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p class="nota">{{ ruta.fuente }}</p>
+    </details>
+  }
+
+  <aside class="avisos">
+    <p>
+      Los horarios son orientativos para un futuro evento, no reservas confirmadas. Habría que comprobar apertura,
+      aparcamiento y capacidad para los participantes.
+    </p>
+    <p>
+      Es una ruta turística de nueva creación inspirada en el rally histórico, no una reproducción exacta de su
+      recorrido de 1969.
+    </p>
+  </aside>
+
+  <p class="cta">
+    <a class="boton" routerLink="/roadbook">Abrir el roadbook y el pasaporte</a>
+  </p>
+</section>

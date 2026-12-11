@@ -1,0 +1,347 @@
+@use 'variables' as *;
+
+$alto-libre: calc(100dvh - #{$header-h} - 24px);
+
+// Sección alta: el scroll dentro de ella mueve el coche
+.recorrido {
+  position: relative;
+  height: 520vh;
+}
+
+// Móvil: el mapa arriba (1fr, todo el alto que sobra) y el panel debajo (auto)
+.pegajoso {
+  position: sticky;
+  top: calc(#{$header-h} + 14px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    'mapa'
+    'panel';
+  gap: 0.75rem;
+  height: $alto-libre;
+  padding: 0 0.75rem;
+}
+
+// ---------- MAPA ----------
+// El SVG y los créditos comparten celda (grid-area: 1 / 1);
+// los créditos se colocan en la esquina de abajo a la derecha
+.mapa {
+  grid-area: mapa;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#dfe6d6, #dfe6d6) padding-box,
+    $chrome-border border-box;
+  box-shadow: 0 24px 50px -28px rgba(0, 45, 27, 0.9);
+
+  &__svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__sombra,
+  &__etapa,
+  &__recorrido {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // Grosor fijo en pantalla (el tramo recorrido no, porque usa dashoffset en unidades del mapa)
+  &__sombra,
+  &__etapa {
+    vector-effect: non-scaling-stroke;
+  }
+
+  &__sombra {
+    stroke: rgba(0, 0, 0, 0.35);
+    stroke-width: 9px;
+  }
+
+  &__etapa {
+    stroke-width: 5px;
+    stroke-dasharray: 2 7;
+
+    &--1 {
+      stroke: $color-primary;
+    }
+
+    &--2 {
+      stroke: $color-burgundy;
+    }
+
+    &--3 {
+      stroke: $color-leather;
+    }
+  }
+
+  &__recorrido {
+    stroke: #d9a441;
+    filter: drop-shadow(0 0 3px rgba(255, 215, 120, 0.8));
+  }
+
+  &__creditos {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: end;
+    margin: 0 0.5rem 0.4rem 0;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(245, 240, 230, 0.85);
+    font-size: 0.7rem;
+
+    a {
+      color: $color-primary;
+    }
+  }
+}
+
+.hito {
+  circle,
+  path {
+    fill: $color-cream;
+    stroke: $color-burgundy;
+    stroke-width: 3px;
+    transition: fill 0.4s;
+  }
+
+  &__numero {
+    font: 700 15px $font-serif;
+    fill: $color-burgundy;
+    text-anchor: middle;
+  }
+
+  &__nombre,
+  &__detalle {
+    paint-order: stroke;
+    stroke: rgba(245, 240, 230, 0.92);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  &__nombre {
+    font: 700 17px $font-serif;
+    fill: $color-primary-dark;
+  }
+
+  &__detalle {
+    font: italic 14px $font-serif;
+    fill: $color-leather;
+  }
+
+  &--puerto path {
+    stroke: $color-chrome-dark;
+  }
+
+  &--puerto text {
+    text-anchor: end;
+  }
+
+  &--alcanzado circle {
+    fill: $color-burgundy;
+    stroke: $color-cream;
+  }
+
+  &--alcanzado &__numero {
+    fill: $color-cream;
+  }
+
+  &--alcanzado path {
+    fill: $color-leather-light;
+  }
+}
+
+// Porsche 911 rojo de rally
+$porsche: #b3262a;
+$porsche-oscuro: #7d1518;
+
+.coche {
+  &__sombra {
+    fill: rgba(0, 0, 0, 0.35);
+  }
+
+  &__rueda {
+    fill: #161616;
+  }
+
+  &__carroceria {
+    fill: $porsche;
+    stroke: $porsche-oscuro;
+    stroke-width: 1.2px;
+  }
+
+  &__aleta {
+    fill: #c43a3e;
+  }
+
+  &__capo {
+    fill: #a82226;
+    stroke: rgba(0, 0, 0, 0.25);
+    stroke-width: 0.6px;
+  }
+
+  &__techo {
+    fill: $porsche-oscuro;
+  }
+
+  &__motor {
+    fill: #bf3236;
+    stroke: rgba(0, 0, 0, 0.3);
+    stroke-width: 0.6px;
+  }
+
+  &__rejilla {
+    stroke: #2a0a0b;
+    stroke-width: 0.8px;
+  }
+
+  &__dorsal {
+    fill: $color-white;
+    stroke: #111;
+    stroke-width: 0.6px;
+  }
+
+  &__numero {
+    font: 700 4.4px $font-sans;
+    fill: #111;
+    text-anchor: middle;
+  }
+
+  &__luna {
+    fill: #9fc3d8;
+    stroke: $color-chrome;
+    stroke-width: 0.8px;
+
+    &--trasera {
+      fill: #7fa6bd;
+    }
+  }
+
+  &__faro {
+    fill: #fff6c8;
+    stroke: $color-chrome;
+    stroke-width: 1px;
+  }
+
+  &__retrovisor {
+    fill: $color-chrome;
+  }
+}
+
+// ---------- PANEL ----------
+.panel {
+  grid-area: panel;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, $color-primary, $color-primary-dark);
+  color: $color-cream;
+  box-shadow: $shadow-plate;
+
+  &__instrumentos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  &__barra {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: rgba(192, 192, 192, 0.25);
+
+    span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, $color-leather-light, #d9a441);
+    }
+  }
+
+  &__etapa {
+    font-family: $font-serif;
+    font-size: 0.95rem;
+    color: $color-leather-light;
+  }
+
+  // En móvil no cabe la ficha completa: se muestra en el listado de abajo
+  &__parada {
+    display: none;
+    color: $color-text;
+  }
+
+  &__proximo {
+    font-size: 0.9rem;
+  }
+
+  // Botones en rejilla: tantos por fila como quepan
+  &__botones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+
+    .boton {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  &__ayuda {
+    font-size: 0.78rem;
+    color: $color-chrome;
+  }
+}
+
+.instrumento {
+  display: grid;
+  justify-items: center;
+  padding: 0.5rem;
+  border-radius: 12px;
+  border: 2px solid $color-chrome-dark;
+  background: radial-gradient(circle at 50% 30%, #1d2a22, #070d0a);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.8);
+
+  &__valor {
+    font-family: $font-serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #f2d58a;
+    text-shadow: 0 0 8px rgba(242, 213, 138, 0.5);
+  }
+
+  &__etiqueta {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-chrome;
+  }
+}
+
+// Escritorio: mapa a la izquierda y panel de 380px a la derecha
+@media (min-width: $bp-desktop) {
+  .pegajoso {
+    grid-template-columns: 1fr 380px;
+    grid-template-rows: 1fr;
+    grid-template-areas: 'mapa panel';
+    gap: 1.25rem;
+    width: min(100% - 2rem, #{$max-width + 80px});
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .panel {
+    align-content: start;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    overflow-y: auto;
+
+    &__parada {
+      display: block;
+    }
+  }
+}

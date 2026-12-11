@@ -1,0 +1,150 @@
+<section #seccion class="recorrido" aria-label="Mapa interactivo del recorrido">
+  <div class="pegajoso">
+    <div class="mapa">
+      <svg
+        #svg
+        class="mapa__svg"
+        [attr.viewBox]="viewBox()"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        [attr.aria-label]="'Mapa del recorrido: ' + ruta().distanciaKm + ' km desde Cruz Verde hasta La Granja por Canencia y Navafría'"
+      >
+        <!-- Trazado: una sombra, un color por etapa y el tramo recorrido encima -->
+        <path class="mapa__sombra" [attr.d]="trazado()" />
+        @for (tramo of etapas(); track tramo.etapa.id) {
+          <path [class]="'mapa__etapa mapa__etapa--' + tramo.etapa.numero" [attr.d]="tramo.d" />
+        }
+        <path
+          class="mapa__recorrido"
+          [attr.d]="trazado()"
+          [attr.stroke-dasharray]="longitud()"
+          [attr.stroke-dashoffset]="recorrido()"
+          [attr.stroke-width]="grosor()"
+        />
+
+        <!-- Puertos y restaurantes -->
+        @for (hito of hitos(); track hito.nombre) {
+          <g
+            class="hito"
+            [class.hito--puerto]="hito.tipo === 'puerto'"
+            [class.hito--alcanzado]="alcanzado(hito)"
+            [attr.transform]="'translate(' + hito.x + ' ' + hito.y + ') scale(' + escala() + ')'"
+          >
+            @if (hito.parada) {
+              <circle r="15" />
+              <text class="hito__numero" dy="5">{{ hito.parada.numero }}</text>
+            } @else {
+              <path d="M0,-15 L14,10 L-14,10 Z" />
+            }
+            <!-- Puertos con el texto a la izquierda para no pisar los restaurantes -->
+            @let lado = hito.tipo === 'puerto'
+              ? -22
+              : 22;
+            <text class="hito__nombre" [attr.x]="lado" dy="-2">{{ hito.nombre }}</text>
+            <text class="hito__detalle" [attr.x]="lado" dy="15">{{ hito.detalle }}</text>
+          </g>
+        }
+
+        <!-- El coche -->
+        <g
+          class="coche"
+          [attr.transform]="'translate(' + coche().x + ' ' + coche().y + ') rotate(' + coche().angulo + ') scale(' + escala() + ')'"
+        >
+          <title>Porsche 911 (1964) · el coche del rally</title>
+          <!-- Porsche 911 clásico visto desde arriba (morro hacia la derecha) -->
+          <ellipse class="coche__sombra" cx="1" cy="3" rx="30" ry="15" />
+          <!-- Ruedas que asoman bajo las aletas -->
+          <rect class="coche__rueda" x="13" y="-14" width="8" height="3" rx="1" />
+          <rect class="coche__rueda" x="13" y="11" width="8" height="3" rx="1" />
+          <rect class="coche__rueda" x="-21" y="-14.5" width="8.5" height="3.2" rx="1" />
+          <rect class="coche__rueda" x="-21" y="11.3" width="8.5" height="3.2" rx="1" />
+          <!-- Carrocería: cintura estrecha, caderas traseras anchas -->
+          <path class="coche__carroceria"
+            d="M-27,-8 C-29,-4 -29,4 -27,8 C-24,12.8 -15,13.8 -7,12.4 C1,11.4 11,12 19,12 C24,11.8 27.6,9.6 28.3,6 C28.9,3 28.9,-3 28.3,-6 C27.6,-9.6 24,-11.8 19,-12 C11,-12 1,-11.4 -7,-12.4 C-15,-13.8 -24,-12.8 -27,-8 Z" />
+          <!-- Aletas: delanteras con los faros encima y caderas traseras -->
+          <ellipse class="coche__aleta" cx="18.5" cy="-8.4" rx="9" ry="3.4" />
+          <ellipse class="coche__aleta" cx="18.5" cy="8.4" rx="9" ry="3.4" />
+          <ellipse class="coche__aleta" cx="-15.5" cy="-9.6" rx="10.5" ry="3.3" />
+          <ellipse class="coche__aleta" cx="-15.5" cy="9.6" rx="10.5" ry="3.3" />
+          <!-- Capó hundido entre las aletas, con el dorsal de rally -->
+          <path class="coche__capo" d="M9.5,-5.4 L25.5,-4.2 Q27.6,0 25.5,4.2 L9.5,5.4 Q8.7,0 9.5,-5.4 Z" />
+          <circle class="coche__dorsal" cx="17" cy="0" r="3.6" />
+          <text class="coche__numero" x="17" y="0" dy="1.7">01</text>
+          <!-- Faros redondos -->
+          <circle class="coche__faro" cx="25.2" cy="-8" r="2.3" />
+          <circle class="coche__faro" cx="25.2" cy="8" r="2.3" />
+          <!-- Cabina más estrecha que la carrocería -->
+          <path class="coche__luna" d="M2.5,-8 L8.7,-6.2 Q9.6,0 8.7,6.2 L2.5,8 Q1.4,0 2.5,-8 Z" />
+          <path class="coche__techo" d="M-10.5,-7.8 L2.5,-8 Q1.4,0 2.5,8 L-10.5,7.8 Q-11.4,0 -10.5,-7.8 Z" />
+          <path class="coche__luna coche__luna--trasera" d="M-19,-5.6 L-10.5,-7.8 Q-11.4,0 -10.5,7.8 L-19,5.6 Q-19.8,0 -19,-5.6 Z" />
+          <!-- Tapa del motor trasera con rejilla -->
+          <path class="coche__motor" d="M-26.4,-4.6 L-19.6,-5.4 Q-20.4,0 -19.6,5.4 L-26.4,4.6 Q-27.3,0 -26.4,-4.6 Z" />
+          <path class="coche__rejilla" d="M-24.8,-3 V3 M-23.3,-3.3 V3.3 M-21.8,-3.5 V3.5" />
+          <!-- Retrovisores -->
+          <ellipse class="coche__retrovisor" cx="4.5" cy="-11.9" rx="1.6" ry="1.1" />
+          <ellipse class="coche__retrovisor" cx="4.5" cy="11.9" rx="1.6" ry="1.1" />
+        </g>
+      </svg>
+
+      <p class="mapa__creditos">
+        Trazado sin cartografía de fondo · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>
+        · ruta: OSRM
+      </p>
+    </div>
+
+    <!-- Panel del copiloto -->
+    <aside class="panel" aria-label="Panel del copiloto">
+      <div class="panel__instrumentos">
+        <div class="instrumento">
+          <span class="instrumento__valor">{{ km() | number: '1.1-1' }}</span>
+          <span class="instrumento__etiqueta">km de {{ ruta().distanciaKm | number: '1.1-1' }}</span>
+        </div>
+        <div class="instrumento">
+          <span class="instrumento__valor">{{ hora() }}</span>
+          <span class="instrumento__etiqueta">hora del roadbook</span>
+        </div>
+      </div>
+
+      <div class="panel__barra" aria-hidden="true">
+        <span [style.width.%]="progreso() * 100"></span>
+      </div>
+
+      @if (etapaActual(); as etapa) {
+        <p class="panel__etapa">
+          Etapa {{ etapa.numero }} · {{ etapa.nombre }}
+        </p>
+      }
+
+      <div class="panel__parada" aria-live="polite">
+        @if (paradaActual(); as parada) {
+          @defer {
+            <app-tarjeta-parada [parada]="parada" [activa]="true" />
+          }
+        }
+      </div>
+
+      @if (siguienteHito(); as proximo) {
+        <p class="panel__proximo">Próximo: <strong>{{ proximo.nombre }}</strong></p>
+      }
+
+      <div class="panel__botones">
+        <button type="button" class="boton" (click)="siguiente()">
+          @if (siguienteHito()) {
+            Siguiente control
+          } @else {
+            Ir a meta
+          }
+        </button>
+        <button type="button" class="boton boton--linea" (click)="irA(0)">Reiniciar</button>
+        <button type="button" class="boton boton--linea" [attr.aria-pressed]="seguir()" (click)="alternarSeguir()">
+          @if (seguir()) {
+            Ver todo el mapa
+          } @else {
+            Seguir al coche
+          }
+        </button>
+      </div>
+      <p class="panel__ayuda">Haz scroll para conducir por la sierra.</p>
+    </aside>
+  </div>
+</section>

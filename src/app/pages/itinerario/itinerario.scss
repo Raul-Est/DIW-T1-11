@@ -1,0 +1,333 @@
+@use 'variables' as *;
+
+.intro {
+  display: grid;
+  gap: 0.8rem;
+  padding: 2.5rem 0 2rem;
+  color: $color-primary;
+
+  .antetitulo {
+    color: $color-leather;
+  }
+
+  .lema {
+    max-width: 44rem;
+    color: $color-text;
+  }
+
+  // Pastillas con las cifras: tantas por fila como quepan (auto-fill)
+  &__datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.6rem;
+    list-style: none;
+  }
+
+  &__datos li {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: $color-primary;
+    color: $color-cream;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  &__datos strong {
+    font-family: $font-serif;
+    color: $color-leather-light;
+  }
+}
+
+.hueco-mapa {
+  height: 100vh;
+}
+
+// ---------- PROGRAMA: tres salidas y la meta ----------
+.programa {
+  display: grid;
+  gap: 2rem;
+
+  &__cabecera {
+    display: grid;
+    gap: 0.7rem;
+    max-width: 48rem;
+  }
+
+  &__cabecera .antetitulo {
+    color: $color-leather;
+  }
+
+  &__cabecera .subtitular {
+    color: $color-primary;
+  }
+
+  &__lista {
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+  }
+}
+
+// Cada paso: la columna del horario ("marca") y la tarjeta.
+// Móvil: una encima de otra. Tablet: el horario a la izquierda (150px)
+.paso {
+  --color-etapa: #{$color-primary};
+
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'marca'
+    'tarjeta';
+  gap: 1rem;
+
+  &[data-etapa='2'] {
+    --color-etapa: #{$color-burgundy};
+  }
+
+  &[data-etapa='3'] {
+    --color-etapa: #{$color-leather};
+  }
+
+  &--meta {
+    --color-etapa: #{$color-primary-dark};
+  }
+
+  // Número a la izquierda ocupando tres filas; etiqueta, hora y km a su derecha
+  &__marca {
+    grid-area: marca;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'numero etiqueta'
+      'numero hora'
+      'numero km';
+    align-items: center;
+    column-gap: 0.9rem;
+  }
+
+  &__numero {
+    grid-area: numero;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--color-etapa);
+    color: $color-cream;
+    font-family: $font-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 4px $color-cream, 0 0 0 6px var(--color-etapa);
+  }
+
+  &__etiqueta {
+    grid-area: etiqueta;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-etapa);
+  }
+
+  &__hora {
+    grid-area: hora;
+    font-family: $font-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+    color: $color-text;
+  }
+
+  &__km {
+    grid-area: km;
+    font-size: 0.85rem;
+    color: $color-chrome-dark;
+  }
+
+  &__tipo {
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $color-leather;
+  }
+
+  // Tarjeta: el lugar arriba; restaurante y tramo debajo
+  &__tarjeta {
+    grid-area: tarjeta;
+    display: grid;
+    grid-template-areas:
+      'lugar'
+      'restaurante'
+      'tramo';
+    overflow: hidden;
+    border: 1px solid rgba(112, 119, 123, 0.35);
+    border-top: 6px solid var(--color-etapa);
+    border-radius: 18px;
+    background: $color-white;
+    box-shadow: $shadow-card;
+  }
+
+  &__lugar,
+  .restaurante,
+  .tramo {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  &__lugar {
+    grid-area: lugar;
+  }
+
+  &__lugar h3 {
+    font-family: $font-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: $color-primary;
+  }
+}
+
+.restaurante {
+  grid-area: restaurante;
+  border-top: 1px solid rgba(112, 119, 123, 0.2);
+  background: rgba(245, 240, 230, 0.7);
+
+  &__nombre {
+    font-family: $font-serif;
+    font-size: 1.35rem;
+    color: $color-burgundy;
+  }
+
+  &__celebracion {
+    padding: 0.45rem 0.75rem;
+    border-left: 3px solid $color-leather-light;
+    background: rgba(166, 118, 80, 0.12);
+    font-family: $font-serif;
+    font-style: italic;
+  }
+}
+
+.tramo {
+  grid-area: tramo;
+  background: linear-gradient(180deg, $color-primary, $color-primary-dark);
+  color: $color-cream;
+
+  .paso__tipo {
+    color: $color-leather-light;
+  }
+
+  .nota {
+    color: $color-chrome;
+  }
+
+  &__nombre {
+    font-family: $font-serif;
+    font-size: 1.2rem;
+  }
+
+  &--meta {
+    background: linear-gradient(180deg, $color-burgundy, #4a1d26);
+  }
+}
+
+// ---------- DISTANCIAS Y AVISOS ----------
+.tramos {
+  padding: 1rem 1.25rem;
+  border-radius: $radius;
+  background: $color-white;
+
+  summary {
+    font-family: $font-serif;
+    font-weight: 700;
+    color: $color-primary;
+    cursor: pointer;
+  }
+
+  table {
+    width: 100%;
+    margin: 1rem 0 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid rgba(112, 119, 123, 0.25);
+    text-align: left;
+  }
+
+  // Columnas de km y minutos alineadas a la derecha
+  td:nth-child(n + 3),
+  th:nth-child(n + 3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.avisos {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed $color-leather;
+  border-radius: $radius;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: $color-leather;
+}
+
+.cta {
+  text-align: center;
+}
+
+@media (min-width: $bp-tablet) {
+  .programa__lista {
+    gap: 2.5rem;
+  }
+
+  .paso {
+    grid-template-columns: 150px 1fr;
+    grid-template-areas: 'marca tarjeta';
+    gap: 1.75rem;
+
+    // Línea vertical que une un paso con el siguiente
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3.6rem;
+      bottom: -2.5rem;
+      left: 1.5rem;
+      width: 4px;
+      border-radius: 4px;
+      background: var(--color-etapa);
+      opacity: 0.35;
+    }
+
+    &--meta::before {
+      display: none;
+    }
+  }
+
+  // El horario queda fijo mientras se lee la tarjeta: ahora todo en una columna
+  .paso__marca {
+    position: sticky;
+    top: calc(#{$header-h} + 24px);
+    align-self: start;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'numero'
+      'etiqueta'
+      'hora'
+      'km';
+    row-gap: 0.4rem;
+  }
+
+  // El lugar ocupa las dos columnas; restaurante y tramo, una cada uno
+  .paso__tarjeta {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'lugar       lugar'
+      'restaurante tramo';
+  }
+}
