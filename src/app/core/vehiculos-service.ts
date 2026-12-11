@@ -14,19 +14,6 @@ export class VehiculosService {
   // Catálogo del garaje: se lee una vez del JSON y lo comparten todas las páginas
   readonly catalogo = httpResource<Vehiculo[]>(() => URL_VEHICULOS, { defaultValue: [] });
 
-  // Busca un coche por su slug. Si no existe, da error (y el resolver vuelve al listado)
-  obtenerPorSlug(slug: string): Observable<Vehiculo> {
-    return this.http.get<Vehiculo[]>(URL_VEHICULOS).pipe(
-      map((vehiculos) => {
-        const vehiculo = vehiculos.find((v) => v.slug === slug);
-        if (!vehiculo) {
-          throw new Error(`No existe el vehículo ${slug}`);
-        }
-        return vehiculo;
-      }),
-    );
-  }
-
   // Slug del coche siguiente del catálogo (después del último vuelve al primero)
   slugSiguiente(slugActual: string): string | null {
     const lista = this.catalogo.value();

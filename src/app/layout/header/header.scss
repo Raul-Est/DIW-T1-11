@@ -160,10 +160,6 @@
       color: $color-leather-light;
     }
   }
-
-  &__cta {
-    justify-self: start;
-  }
 }
 
 // Escritorio: el menú va dentro de la placa, en fila (grid-auto-flow: column)
@@ -217,11 +213,6 @@
       &--activo::after {
         transform: scaleX(1);
       }
-    }
-
-    &__cta {
-      padding: 0.6rem 1.2rem;
-      font-size: 0.9rem;
     }
   }
 

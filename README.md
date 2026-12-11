@@ -16,6 +16,8 @@ npm start
 
 Abre `http://localhost:4200`.
 
+La inscripción y los sellos del roadbook se guardan únicamente en el almacenamiento local del navegador.
+
 ```bash
 npm run build
 ```

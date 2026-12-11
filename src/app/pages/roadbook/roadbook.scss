@@ -1,0 +1,273 @@
+@use 'variables' as *;
+
+.intro {
+  display: grid;
+  gap: 0.7rem;
+  padding: 2.5rem 0 2rem;
+  color: $color-primary;
+
+  .antetitulo {
+    color: $color-leather;
+  }
+
+  .lema {
+    color: $color-text;
+  }
+}
+
+// Móvil: pasaporte encima del horario. Escritorio: uno al lado del otro
+.libro {
+  display: grid;
+  grid-template-areas:
+    'pasaporte'
+    'horario';
+  align-items: start;
+  gap: 2rem;
+}
+
+// ---------- PASAPORTE ----------
+.pasaporte {
+  grid-area: pasaporte;
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 2px solid $color-leather;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(0, 66, 37, 0.05) 27px 28px),
+    #f8f2e4;
+  box-shadow: $shadow-card, inset 0 0 0 6px #f8f2e4, inset 0 0 0 7px rgba(121, 75, 50, 0.4);
+
+  // Escudo (auto) y título (1fr)
+  &__cabecera {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid $color-primary;
+  }
+
+  &__cabecera img {
+    width: 64px;
+    height: auto;
+  }
+
+  &__cabecera h2 {
+    font-family: $font-serif;
+    color: $color-primary;
+  }
+
+  &__cabecera p {
+    font-style: italic;
+    color: $color-leather;
+  }
+
+  // Datos del piloto en dos columnas
+  &__piloto {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem 1rem;
+  }
+
+  &__piloto dt {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-chrome-dark;
+  }
+
+  &__piloto dd {
+    font-family: $font-serif;
+    font-weight: 700;
+  }
+
+  &__dorsal {
+    font-size: 2rem;
+    color: $color-burgundy;
+  }
+
+  // El aviso ocupa las dos columnas
+  &__aviso {
+    grid-column: 1 / -1;
+  }
+
+  // Contador de sellos a la izquierda y botón de borrar a la derecha
+  &__pie {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__completo {
+    font-family: $font-serif;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__borrar {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    color: $color-leather;
+  }
+}
+
+// Siempre son 4 sellos: 2 por fila en móvil y los 4 en fila desde tablet
+.sellos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Filas: número, lugar, tipo y botón. La última (1fr) ocupa lo que sobra,
+// así el botón queda abajo y a la misma altura en los cuatro sellos
+.sello {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  justify-items: center;
+  gap: 0.2rem;
+  min-height: 170px;
+  padding: 1rem 0.5rem;
+  border: 2px dashed rgba(112, 119, 123, 0.6);
+  border-radius: 12px;
+  text-align: center;
+
+  &__control {
+    font-family: $font-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__lugar {
+    font-family: $font-serif;
+    font-weight: 700;
+  }
+
+  &__tipo {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-chrome-dark;
+  }
+
+  &__boton {
+    align-self: end;
+    margin-top: 0.6rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: $color-primary;
+  }
+
+  // Sello de tinta que "golpea" el papel, encima de la casilla
+  &__tinta {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 118px;
+    height: 118px;
+    padding: 0.6rem;
+    border: 4px double $color-burgundy;
+    border-radius: 50%;
+    color: $color-burgundy;
+    font-size: 0.62rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+    transform: translate(-50%, -38%) rotate(-14deg);
+    animation: estampar 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  &__tinta strong {
+    font-family: $font-serif;
+    font-size: 0.85rem;
+  }
+}
+
+@keyframes estampar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -38%) rotate(-14deg) scale(2.2);
+  }
+}
+
+// ---------- HORARIO ----------
+.horario {
+  grid-area: horario;
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: $color-white;
+  box-shadow: $shadow-card;
+
+  .subtitular {
+    color: $color-primary;
+  }
+
+  table {
+    font-size: 0.92rem;
+  }
+
+  th {
+    padding: 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-align: left;
+    text-transform: uppercase;
+    color: $color-chrome-dark;
+  }
+
+  td {
+    padding: 0.55rem 0.4rem;
+    border-bottom: 1px solid rgba(112, 119, 123, 0.25);
+    vertical-align: top;
+  }
+
+  // Columna de la hora
+  td:first-child {
+    font-family: $font-serif;
+    font-weight: 700;
+    color: $color-burgundy;
+  }
+
+  // Columna de los km
+  td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    display: block;
+    color: $color-chrome-dark;
+  }
+
+  &__control td:nth-child(2) {
+    font-weight: 700;
+  }
+
+  &__boton {
+    justify-self: start;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .sellos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: $bp-desktop) {
+  .libro {
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-areas: 'pasaporte horario';
+  }
+}

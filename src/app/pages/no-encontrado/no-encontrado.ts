@@ -4,10 +4,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-no-encontrado',
   imports: [RouterLink],
-  template: `
-    <h1>Página no encontrada</h1>
-    <p>La página que buscas no existe.</p>
-    <a routerLink="/inicio">Volver al inicio</a>
-  `,
+  templateUrl: './no-encontrado.html',
+  styleUrl: './no-encontrado.scss',
 })
 export class NoEncontrado {}

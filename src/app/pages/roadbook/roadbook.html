@@ -1,0 +1,101 @@
+<section class="contenedor intro">
+  <p class="antetitulo antetitulo--izquierda">Road book · Nº 001</p>
+  <h1 class="titular">Pasaporte del piloto</h1>
+  <p class="lema">Sella cada control al llegar al restaurante. Con los cuatro sellos entras en la clasificación final.</p>
+  @if (eventos.evento.error()) {
+    <p role="alert">No se han podido cargar los datos del evento.</p>
+  }
+  @if (pasaporte.errorGuardado()) {
+    <p role="alert">No se han podido guardar los sellos en este navegador.</p>
+  }
+</section>
+
+<section class="contenedor libro">
+  <!-- PASAPORTE -->
+  <article class="pasaporte" aria-labelledby="pasaporte-titulo">
+    <header class="pasaporte__cabecera">
+      <img src="/assets/img/logos/escudo.png" alt="Escudo del Classic Motor Club" width="220" height="220" />
+      <div>
+        <h2 id="pasaporte-titulo">I Rally Classic Motor</h2>
+        <p>Los Puertos de la Leyenda</p>
+      </div>
+    </header>
+
+    <dl class="pasaporte__piloto">
+      @if (piloto(); as p) {
+        <div><dt>Dorsal</dt><dd class="pasaporte__dorsal">{{ p.dorsal }}</dd></div>
+        <div><dt>Piloto</dt><dd>{{ p.piloto }}</dd></div>
+        <div><dt>Copiloto</dt><dd>{{ p.copiloto || '—' }}</dd></div>
+        <div>
+          <dt>Vehículo</dt>
+          <dd>
+            {{ p.vehiculo }}
+            @if (p.anio) {
+              ({{ p.anio }})
+            }
+          </dd>
+        </div>
+      } @else {
+        <p class="nota pasaporte__aviso">Aún no estás inscrito. <a routerLink="/inscripcion">Consigue tu dorsal</a>.</p>
+      }
+    </dl>
+
+    <ol class="sellos">
+      @for (parada of eventos.paradas(); track parada.id) {
+        @let sellado = pasaporte.estaSellado(parada.numero);
+        <li class="sello" [class.sello--puesto]="sellado">
+          <span class="sello__control">{{ parada.numero | number: '2.0-0' }}</span>
+          <span class="sello__lugar">{{ parada.localidad }}</span>
+          <span class="sello__tipo">{{ parada.etiqueta }}</span>
+          @if (sellado) {
+            <span class="sello__tinta" aria-hidden="true">
+              <span>{{ parada.establecimiento }}</span>
+              <strong>Classic Motor</strong>
+              <span>{{ parada.hora | hora }}</span>
+            </span>
+            <span class="solo-lectores">Sellado</span>
+          } @else {
+            <button type="button" class="boton boton--linea sello__boton" (click)="pasaporte.sellar(parada.numero)">
+              Sellar <span class="solo-lectores">{{ parada.establecimiento }}</span>
+            </button>
+          }
+        </li>
+      }
+    </ol>
+
+    <footer class="pasaporte__pie">
+      @if (pasaporte.completado()) {
+        <p class="pasaporte__completo">¡Recorrido completo! Te esperamos en la entrega de premios de Casa Zaca.</p>
+      } @else {
+        <p>{{ pasaporte.sellos().length }} de {{ pasaporte.total() }} sellos</p>
+      }
+      @if (pasaporte.sellos().length) {
+        <button type="button" class="boton boton--linea pasaporte__borrar" (click)="pasaporte.reiniciar()">Borrar sellos</button>
+      }
+    </footer>
+  </article>
+
+  <!-- HORARIO -->
+  <article class="horario" aria-labelledby="horario-titulo">
+    <h2 id="horario-titulo" class="subtitular">Horario de paso</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">Hora</th><th scope="col">Punto</th><th scope="col">km</th></tr>
+      </thead>
+      <tbody>
+        @for (punto of eventos.puntos(); track punto.id) {
+          <tr [class.horario__control]="punto.tipo !== 'reagrupamiento'">
+            <td>{{ punto.horaPrevista | hora }}</td>
+            <td>
+              {{ punto.nombre }}
+              <small>{{ punto.tipo }} · etapa {{ punto.etapa }}</small>
+            </td>
+            <td>{{ punto.kmDesdeSalida | number: '1.1-1' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="nota">Horarios orientativos, no reservas confirmadas.</p>
+    <a class="boton boton--verde horario__boton" routerLink="/itinerario">Ver el recorrido en el mapa</a>
+  </article>
+</section>

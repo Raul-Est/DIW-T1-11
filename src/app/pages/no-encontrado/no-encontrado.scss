@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+// Todo centrado en una columna
+.perdido {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 5rem 0;
+  text-align: center;
+  color: $color-primary;
+}

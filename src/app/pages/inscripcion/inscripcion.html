@@ -1,0 +1,99 @@
+<section class="contenedor inscripcion">
+  <header class="inscripcion__cabecera">
+    <p class="antetitulo antetitulo--izquierda">Inscripciones</p>
+    <h1 class="titular">Reserva tu dorsal</h1>
+    <p class="lema">Para vehículos con al menos 30 años. Recibirás el pasaporte del piloto para sellar en cada restaurante.</p>
+  </header>
+
+  <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <label class="campo">
+      Piloto
+      <input formControlName="piloto" autocomplete="name" [attr.aria-invalid]="error('piloto')" aria-describedby="e-piloto" />
+      @if (error('piloto')) {
+        <span id="e-piloto" class="campo__error">Escribe el nombre del piloto (mínimo 3 letras).</span>
+      }
+    </label>
+
+    <label class="campo">
+      <span>Copiloto <span class="nota">(opcional)</span></span>
+      <input formControlName="copiloto" />
+    </label>
+
+    <label class="campo">
+      Vehículo
+      <input
+        formControlName="vehiculo"
+        list="modelos"
+        placeholder="Marca y modelo"
+        [attr.aria-invalid]="error('vehiculo')"
+        aria-describedby="e-vehiculo"
+      />
+      <datalist id="modelos">
+        @if (catalogo.hasValue()) {
+          @for (vehiculo of catalogo.value(); track vehiculo.id) {
+            <option [value]="vehiculo.marca + ' ' + vehiculo.modelo"></option>
+          }
+        }
+      </datalist>
+      @if (error('vehiculo')) {
+        <span id="e-vehiculo" class="campo__error">Indica el vehículo.</span>
+      }
+    </label>
+    @if (catalogo.error()) {
+      <p class="campo__error" role="alert">No se han podido cargar las sugerencias de vehículos.</p>
+    }
+
+    <label class="campo">
+      Año de fabricación
+      <input
+        type="number"
+        formControlName="anio"
+        min="1900"
+        max="1996"
+        [attr.aria-invalid]="error('anio')"
+        aria-describedby="e-anio"
+      />
+      @if (error('anio')) {
+        <span id="e-anio" class="campo__error">El vehículo debe ser de 1996 o anterior.</span>
+      }
+    </label>
+
+    <label class="casilla">
+      <input type="checkbox" formControlName="acepto" />
+      Acepto el reglamento de regularidad y las normas de tráfico.
+    </label>
+    @if (error('acepto')) {
+      <span class="campo__error">Debes aceptar el reglamento.</span>
+    }
+
+    <div class="formulario__acciones">
+      <button type="submit" class="boton">
+        @if (actual) {
+          Actualizar inscripción
+        } @else {
+          Inscribirme
+        }
+      </button>
+      <a routerLink="/itinerario">Ver antes el itinerario</a>
+    </div>
+
+    <p class="nota">Demostración: los datos se guardan solo en este navegador.</p>
+    @if (errorGuardado()) {
+      <p class="campo__error" role="alert">No se ha podido guardar la inscripción en este navegador.</p>
+    }
+  </form>
+</section>
+
+<!-- Aviso al salir sin enviar (lo abre el guard sinGuardarGuard). Con Esc se cierra y te quedas -->
+<dialog #aviso class="aviso" aria-labelledby="aviso-titulo" (close)="responderAviso(false)">
+  <p class="antetitulo antetitulo--izquierda">Inscripción sin enviar</p>
+  <h2 id="aviso-titulo" class="aviso__titulo">¿Seguro que quieres salir?</h2>
+  <p>Todavía no has enviado tu inscripción. Si sales ahora, perderás lo que has escrito.</p>
+
+  <div class="aviso__botones">
+    <button type="button" class="boton boton--verde" (click)="responderAviso(false)" autofocus>
+      Quedarme
+    </button>
+    <button type="button" class="aviso__salir" (click)="responderAviso(true)">Salir sin enviar</button>
+  </div>
+</dialog>

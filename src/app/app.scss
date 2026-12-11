@@ -1,7 +1,18 @@
+@use 'variables' as *;
+
 :host {
   min-height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+}
+
+// La cabecera se queda fija arriba al hacer scroll.
+// El fondo crema tapa el contenido que pasa por los huecos de alrededor de la placa
+app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: $color-cream;
 }
 
 main {

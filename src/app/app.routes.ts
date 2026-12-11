@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { Inicio } from './pages/inicio/inicio';
 import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
+import { sinGuardarGuard } from './guards/sin-guardar-guard';
+import { vehiculoResolver, vehiculoTitulo } from './resolvers/vehiculo-resolver';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -12,7 +14,8 @@ export const routes: Routes = [
   },
   {
     path: 'vehiculos/:slug',
-    title: 'Detalle del vehículo · Classic Motor Club',
+    title: vehiculoTitulo,
+    resolve: { vehiculo: vehiculoResolver },
     loadComponent: () => import('./pages/detalle/detalle').then((m) => m.Detalle),
   },
   {
@@ -28,6 +31,7 @@ export const routes: Routes = [
   {
     path: 'inscripcion',
     title: 'Inscripción · Classic Motor Club',
+    canDeactivate: [sinGuardarGuard],
     loadComponent: () => import('./pages/inscripcion/inscripcion').then((m) => m.Inscripcion),
   },
   { path: '**', title: 'No encontrada · Classic Motor Club', component: NoEncontrado },

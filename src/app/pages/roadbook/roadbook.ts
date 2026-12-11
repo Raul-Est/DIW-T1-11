@@ -1,10 +1,20 @@
-import { Component } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { EventoService } from '../../core/evento-service';
+import { InscripcionService } from '../../core/inscripcion-service';
+import { PasaporteService } from '../../core/pasaporte-service';
+import { HoraPipe } from '../../shared/pipes/hora-pipe';
 
 @Component({
   selector: 'app-roadbook',
-  template: `
-    <h1>Roadbook y pasaporte</h1>
-    <p>El roadbook está pendiente de incorporar.</p>
-  `,
+  imports: [DecimalPipe, HoraPipe, RouterLink],
+  templateUrl: './roadbook.html',
+  styleUrl: './roadbook.scss',
 })
-export class Roadbook {}
+export class Roadbook {
+  protected readonly eventos = inject(EventoService);
+  protected readonly pasaporte = inject(PasaporteService);
+  protected readonly piloto = inject(InscripcionService).piloto;
+}
