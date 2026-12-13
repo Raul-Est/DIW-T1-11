@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rally",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist/DIW-T1-11/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
