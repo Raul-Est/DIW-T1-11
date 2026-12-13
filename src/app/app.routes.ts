@@ -34,5 +34,10 @@ export const routes: Routes = [
     canDeactivate: [sinGuardarGuard],
     loadComponent: () => import('./pages/inscripcion/inscripcion').then((m) => m.Inscripcion),
   },
+  {
+    path: 'guia-estilo',
+    title: 'Guía de estilo · Classic Motor Club',
+    loadComponent: () => import('./pages/guia-estilo/guia-estilo').then((m) => m.GuiaEstilo),
+  },
   { path: '**', title: 'No encontrada · Classic Motor Club', component: NoEncontrado },
 ];

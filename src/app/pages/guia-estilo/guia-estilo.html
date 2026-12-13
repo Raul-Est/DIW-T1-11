@@ -1,0 +1,157 @@
+<div class="contenedor guia">
+  <header class="guia__cabecera">
+    <p class="antetitulo antetitulo--izquierda">Classic Motor · Sistema de diseño</p>
+    <h1 class="titular">Guía de estilo</h1>
+    <p class="lema">Tokens de _variables.scss y piezas de _base.scss pintados en vivo: si cambia una variable, cambia esta página.</p>
+  </header>
+
+  <!-- 1. PALETA -->
+  <section class="guia__seccion" aria-labelledby="t-paleta">
+    <h2 id="t-paleta" class="subtitular">Paleta cromática</h2>
+    <p class="nota">Pulsa una muestra para copiar su código hex.</p>
+
+    <ul class="paleta">
+      @for (color of paleta; track color.clave) {
+        <li>
+          <button
+            type="button"
+            [class]="'paleta__color paleta__color--' + color.clave"
+            [attr.data-clave]="color.clave"
+            [attr.aria-label]="'Copiar ' + color.nombre + ' ' + (hex()[color.clave] ?? '')"
+            (click)="copiar(color.clave)"
+          >
+            <span class="paleta__nombre">{{ color.nombre }}</span>
+            <span class="paleta__hex">{{ copiado() === color.clave ? '¡Copiado!' : hex()[color.clave] }}</span>
+          </button>
+          <p class="paleta__info"><code>{{ color.variable }}</code> · {{ color.uso }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 2. TIPOGRAFÍA -->
+  <section class="guia__seccion" aria-labelledby="t-tipografia">
+    <h2 id="t-tipografia" class="subtitular">Jerarquía tipográfica</h2>
+
+    <label class="campo-guia">
+      Texto de prueba
+      <input class="campo-guia__entrada" [value]="texto()" (input)="escribir($event)" />
+    </label>
+
+    <dl class="tipos">
+      <div class="tipos__fila">
+        <dt class="tipos__clase">.titular · h1 · $font-serif</dt>
+        <dd class="titular">{{ texto() }}</dd>
+      </div>
+      <div class="tipos__fila">
+        <dt class="tipos__clase">.subtitular · h2 · $font-serif</dt>
+        <dd class="subtitular">{{ texto() }}</dd>
+      </div>
+      <div class="tipos__fila">
+        <dt class="tipos__clase">.antetitulo</dt>
+        <dd class="antetitulo antetitulo--izquierda">{{ texto() }}</dd>
+      </div>
+      <div class="tipos__fila">
+        <dt class="tipos__clase">.lema</dt>
+        <dd class="lema">{{ texto() }}</dd>
+      </div>
+      <div class="tipos__fila">
+        <dt class="tipos__clase">párrafo · $font-sans</dt>
+        <dd>{{ texto() }}</dd>
+      </div>
+      <div class="tipos__fila">
+        <dt class="tipos__clase">.nota</dt>
+        <dd class="nota">{{ texto() }}</dd>
+      </div>
+      <div class="tipos__fila">
+        <dt class="tipos__clase">.dato</dt>
+        <dd class="dato tipos__dato">1969</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 3. BOTONES -->
+  <section class="guia__seccion" aria-labelledby="t-botones">
+    <h2 id="t-botones" class="subtitular">Botones y estados</h2>
+
+    <button type="button" class="chip-guia" [attr.aria-pressed]="oscuro()" (click)="oscuro.set(!oscuro())">
+      Fondo {{ oscuro() ? 'oscuro' : 'claro' }}
+    </button>
+
+    <div class="estados" [class.estados--oscuro]="oscuro()">
+      @for (variante of ['', 'boton--verde', 'boton--linea']; track variante) {
+        <article class="estados__fila">
+          <h3 class="estados__titulo">.boton {{ variante ? '.' + variante : '' }}</h3>
+          <div class="estados__botones">
+            @for (estado of estados; track estado) {
+              <button
+                type="button"
+                [class]="'boton ' + variante + ' estados__boton--' + estado"
+                [disabled]="estado === 'deshabilitado'"
+                [attr.tabindex]="estado === 'normal' ? null : -1"
+              >{{ estado }}</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <p class="nota">Hover y foco se muestran fijos para compararlos. El botón "normal" responde de verdad al ratón y al tabulador.</p>
+  </section>
+
+  <!-- 4. COMPONENTES BASE -->
+  <section class="guia__seccion" aria-labelledby="t-componentes">
+    <h2 id="t-componentes" class="subtitular">Componentes base</h2>
+
+    <div class="componentes">
+      <article class="placa componentes__placa">
+        <h3 class="componentes__titulo">.placa</h3>
+        <p>Marco cromado ($chrome-border) con sombra $shadow-card para tarjetas y cabecera.</p>
+      </article>
+
+      <article class="componentes__pieza">
+        <h3 class="componentes__titulo">&lt;app-contador&gt;</h3>
+        <p><app-contador [valor]="kilometros()" /> km</p>
+        <label class="campo-guia">
+          Kilómetros
+          <input type="range" min="0" max="500" [value]="kilometros()" (input)="cambiarKm($event)" />
+        </label>
+      </article>
+
+      <article class="componentes__pieza">
+        <h3 class="componentes__titulo">Campo de formulario</h3>
+        <label class="campo-guia">
+          Piloto
+          <input class="campo-guia__entrada" value="Ana Ruiz" />
+        </label>
+        <label class="campo-guia">
+          Vehículo
+          <input class="campo-guia__entrada campo-guia__entrada--error" value="" aria-invalid="true" aria-describedby="e-guia" />
+          <span id="e-guia" class="campo-guia__error">Indica el vehículo.</span>
+        </label>
+      </article>
+
+      <article class="componentes__pieza">
+        <h3 class="componentes__titulo">Chips de filtro</h3>
+        <div class="componentes__chips">
+          <button type="button" class="chip-guia" aria-pressed="true">Años 60</button>
+          <button type="button" class="chip-guia" aria-pressed="false">Años 70</button>
+        </div>
+        <p class="estado-carga">.estado-carga · Cargando vehículos…</p>
+      </article>
+    </div>
+
+    <h3 class="componentes__titulo">&lt;app-separador&gt;</h3>
+    <app-separador />
+  </section>
+
+  <!-- 5. MEDIDAS -->
+  <section class="guia__seccion" aria-labelledby="t-medidas">
+    <h2 id="t-medidas" class="subtitular">Radios y sombras</h2>
+    <ul class="medidas">
+      <li class="medidas__caja medidas__caja--radio">$radius</li>
+      <li class="medidas__caja medidas__caja--radio-sm">$radius-sm</li>
+      <li class="medidas__caja medidas__caja--plate">$shadow-plate</li>
+      <li class="medidas__caja medidas__caja--cuero">$leather-gradient</li>
+    </ul>
+  </section>
+</div>

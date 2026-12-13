@@ -1,0 +1,337 @@
+@use 'variables' as *;
+
+// Colores de la paleta: clave del HTML -> variable de _variables.scss
+$paleta: (
+  'primary': $color-primary,
+  'primary-dark': $color-primary-dark,
+  'leather': $color-leather,
+  'leather-light': $color-leather-light,
+  'chrome': $color-chrome,
+  'chrome-dark': $color-chrome-dark,
+  'cream': $color-cream,
+  'burgundy': $color-burgundy,
+  'white': $color-white,
+  'text': $color-text,
+);
+
+// Muestras claras: llevan el texto oscuro
+$paleta-clara: ('chrome', 'cream', 'white');
+
+:host {
+  display: block;
+  padding-block: 2.5rem 4rem;
+}
+
+// ========================
+// ESTRUCTURA DE LA PÁGINA
+// ========================
+
+.guia {
+  display: grid;
+  gap: 3rem;
+  color: $color-primary;
+
+  &__cabecera {
+    display: grid;
+    gap: 0.7rem;
+
+    .antetitulo {
+      color: $color-leather;
+    }
+
+    .lema {
+      max-width: 52rem;
+      color: $color-text;
+    }
+  }
+
+  &__seccion {
+    display: grid;
+    gap: 1.2rem;
+    padding-top: 2rem;
+    border-top: 1px solid $color-chrome;
+  }
+}
+
+// ========
+// PALETA
+// ========
+
+// Móvil: 1 columna · tablet: 2 · escritorio: 5
+.paleta {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+
+  &__color {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 7.5rem;
+    padding: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: $radius;
+    color: $color-text-light;
+    font-weight: 700;
+    text-align: left;
+    box-shadow: $shadow-card;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    // Una modificadora por color: paleta__color--primary, --leather…
+    @each $clave, $valor in $paleta {
+      &--#{$clave} {
+        background: $valor;
+      }
+    }
+
+    @each $clave in $paleta-clara {
+      &--#{$clave} {
+        color: $color-text;
+      }
+    }
+  }
+
+  &__hex {
+    font-family: $font-serif;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__info {
+    margin-top: 0.4rem;
+    color: $color-chrome-dark;
+    font-size: 0.85rem;
+  }
+}
+
+// ===========
+// TIPOGRAFÍA
+// ===========
+
+.tipos {
+  display: grid;
+  gap: 1.2rem;
+
+  &__fila {
+    display: grid;
+    gap: 0.3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed $color-chrome;
+  }
+
+  &__clase {
+    color: $color-chrome-dark;
+    font-family: monospace;
+    font-size: 0.8rem;
+  }
+
+  &__dato {
+    font-size: 2.5rem;
+  }
+}
+
+// ==================
+// BOTONES Y ESTADOS
+// ==================
+
+.estados {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: $radius;
+  background: $color-white;
+  color: $color-primary;
+  transition: background 0.3s, color 0.3s;
+
+  &--oscuro {
+    background: $color-primary-dark;
+    color: $color-cream;
+  }
+
+  &__titulo {
+    margin-bottom: 0.6rem;
+    font-family: monospace;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  // Estados fijos para verlos a la vez (mismos valores que .boton en _base.scss)
+  &__boton--hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  &__boton--foco {
+    outline: 3px solid $color-leather-light;
+    outline-offset: 3px;
+  }
+}
+
+// =================
+// COMPONENTES BASE
+// =================
+
+// Móvil: 1 columna · tablet: 2 · escritorio: 4
+.componentes {
+  display: grid;
+  gap: 1.5rem;
+
+  &__placa,
+  &__pieza {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding: 1.3rem;
+  }
+
+  &__pieza {
+    border: 1px solid $color-chrome;
+    border-radius: $radius;
+    background: $color-white;
+  }
+
+  &__titulo {
+    color: $color-leather;
+    font-family: monospace;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dato {
+    font-size: 2.2rem;
+    color: $color-primary;
+  }
+}
+
+// Campo de texto con el mismo aspecto que el de la inscripción
+.campo-guia {
+  display: grid;
+  gap: 0.35rem;
+  color: $color-text;
+  font-weight: 600;
+  accent-color: $color-primary; // barra de kilómetros en verde
+
+  &__entrada {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid $color-chrome-dark;
+    border-radius: $radius-sm;
+    background: $color-cream;
+    font-weight: 400;
+  }
+
+  &__entrada--error {
+    border-color: $color-burgundy;
+  }
+
+  &__error {
+    color: $color-burgundy;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+}
+
+// Chip igual que los filtros del catálogo
+.chip-guia {
+  justify-self: start;
+  padding: 0.45rem 1rem;
+  border: 1px solid $color-primary;
+  border-radius: 999px;
+  background: transparent;
+  color: $color-primary;
+
+  &[aria-pressed='true'] {
+    background: $color-primary;
+    color: $color-cream;
+  }
+}
+
+// =================
+// RADIOS Y SOMBRAS
+// =================
+
+.medidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1.2rem;
+  padding: 0;
+  list-style: none;
+
+  &__caja {
+    display: grid;
+    place-items: center;
+    min-height: 6rem;
+    padding: 0.5rem;
+    border: 1px solid $color-chrome;
+    background: $color-white;
+    font-family: monospace;
+    font-size: 0.8rem;
+  }
+
+  &__caja--radio {
+    border-radius: $radius;
+  }
+
+  &__caja--radio-sm {
+    border-radius: $radius-sm;
+  }
+
+  &__caja--plate {
+    border-radius: $radius;
+    background: $color-primary;
+    color: $color-cream;
+    box-shadow: $shadow-plate;
+  }
+
+  &__caja--cuero {
+    border-radius: $radius-sm;
+    background: $leather-gradient;
+    color: $color-cream;
+  }
+}
+
+// ===========================
+// TABLET Y ESCRITORIO
+// ===========================
+
+@media (min-width: $bp-tablet) {
+  .paleta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .componentes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tipos__fila {
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
+  }
+}
+
+@media (min-width: $bp-desktop) {
+  .paleta {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .componentes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
