@@ -37,3 +37,5 @@ npm run build
 - Historia de los vehículos y descripción de los lugares: Wikipedia (CC BY-SA 4.0).
 - Potencia y cilindrada: artículos de Wikipedia enlazados en cada ficha; si no hay un dato fiable para esa versión, se muestra «—».
 - Mapa: © colaboradores de OpenStreetMap. Trazado de la ruta: OSRM.
+
+### Conexion a cloudflare del repo Git
