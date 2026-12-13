@@ -39,3 +39,5 @@ npm run build
 - Mapa: © colaboradores de OpenStreetMap. Trazado de la ruta: OSRM.
 
 ### Conexion a cloudflare del repo Git
+
+Cambios se suben con cada commit a https://rally.classicmotor.workers.dev/
