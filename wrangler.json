@@ -1,0 +1,11 @@
+{
+  "name": "rally",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist/DIW-T1-11/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
